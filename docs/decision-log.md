@@ -50,3 +50,17 @@
   - Terraform makes the archive account in `rg-logging`. Terraform does not manage `rg-logging` or the workspace.
 - **Risk accepted:** The policy is unlocked and keeps each blob for 1 day only. A user with Owner on `sub-logging` can remove the policy. Production locks a longer policy.
 - **Check:** `az storage container immutability-policy show --account-name stlogarch<suffix> -c insights-activity-logs`
+
+## DEC-004 — The platform admin gets Storage Blob Data Reader on the archive container
+
+- **Date:** 2026-12-01
+- **Principal:** The account that runs Terraform for `10-platform` (the platform admin)
+- **Permission:** Storage Blob Data Reader
+- **Scope:** The container `insights-activity-logs` in `stlogarch<suffix>`
+- **Need:** The admin checks that the activity log reaches the archive. Owner on `sub-logging` cannot read blob data, because shared keys are off.
+- **Rejected options:**
+  - Turn on shared keys: a key gives full access and does not expire.
+  - Role at account scope: the admin does not need the other containers.
+  - Storage Blob Data Contributor: the admin must not change the archived logs.
+- **Risk accepted:** The admin can read all archived activity logs. Step 7 moves this role to `grp-platform-admins` or `grp-security-readers`.
+- **Check:** `az storage blob list --account-name stlogarch<suffix> -c insights-activity-logs --auth-mode login -o table`

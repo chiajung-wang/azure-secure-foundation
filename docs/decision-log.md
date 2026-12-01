@@ -36,3 +36,17 @@
 - **Production design:** A private endpoint, public network access off, and a self-hosted CI runner in the virtual network.
 - **Risk accepted:** The storage endpoint is on the internet. A stolen Entra ID token for an account with the data role can read the state.
 - **Check:** `checkov -d stacks/00-bootstrap --compact`
+
+## DEC-003 — The activity log archive uses the container insights-activity-logs
+
+- **Date:** 2026-12-01
+- **Resource:** `stlogarch<suffix>` in `rg-logging`, `sub-logging`
+- **Decision:** Put the immutability policy on `insights-activity-logs`, not on `activity-archive`.
+- **Need:** Azure Monitor writes the activity log to a container with a fixed name, `insights-activity-logs`. It cannot use another container. The guide puts the policy on `activity-archive`, so the policy protects no log data.
+- **Other changes:**
+  - The archive account uses GZRS, as the state account does (DEC-002).
+  - The archive account has no blob versioning. The immutability policy protects the blobs.
+  - The archive account and the state account send blob logs to `log-asf-sentinel`. This closes the `CKV2_AZURE_21` item in DEC-002.
+  - Terraform makes the archive account in `rg-logging`. Terraform does not manage `rg-logging` or the workspace.
+- **Risk accepted:** The policy is unlocked and keeps each blob for 1 day only. A user with Owner on `sub-logging` can remove the policy. Production locks a longer policy.
+- **Check:** `az storage container immutability-policy show --account-name stlogarch<suffix> -c insights-activity-logs`

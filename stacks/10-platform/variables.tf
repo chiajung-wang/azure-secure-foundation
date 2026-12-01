@@ -21,3 +21,35 @@ variable "budgets" {
     sub-management = 25 # USD 5 for state plus USD 20 for the workload (DEC-001)
   }
 }
+
+variable "location" {
+  description = "Azure region. It must match the Sentinel workspace region."
+  type        = string
+  default     = "eastasia"
+}
+
+variable "workspace_name" {
+  description = "Name of the existing Sentinel workspace in sub-logging."
+  type        = string
+  default     = "log-asf-sentinel"
+}
+
+variable "workspace_resource_group_name" {
+  description = "Resource group of the Sentinel workspace and the log archive."
+  type        = string
+  default     = "rg-logging"
+}
+
+variable "state_storage_account_name" {
+  description = "Name of the Terraform state storage account in rg-tfstate."
+  type        = string
+}
+
+variable "tags" {
+  description = "Tags for all resources in this stack."
+  type        = map(string)
+  default = {
+    project = "azure-secure-foundation"
+    stack   = "10-platform"
+  }
+}

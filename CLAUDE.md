@@ -8,6 +8,7 @@ Azure secure foundation in Terraform. The step-by-step plan is in `docs/guide.md
 
 - Three stacks, each with its own state: `stacks/00-bootstrap`, `stacks/10-platform`, `stacks/20-workload`.
 - Shared modules go in `modules/<name>/`. A stack calls modules. A module does not call a stack.
+- Two subscriptions only: `sub-logging` and `sub-management`. `sub-workload` does not exist. The workload uses `rg-notes-workload` in `sub-management` (see `docs/decision-log.md` DEC-001). Where the guide says `sub-workload`, use `sub-management`.
 - Names come from guide section 1.5. Region is `eastasia`. Root management group is `mg-asf`.
 
 ## Hard rules

@@ -1,0 +1,23 @@
+variable "management_subscription_id" {
+  description = "ID of sub-management. It holds the Terraform state and, in this lab, the workload (DEC-001)."
+  type        = string
+}
+
+variable "logging_subscription_id" {
+  description = "ID of sub-logging. It holds the Sentinel workspace."
+  type        = string
+}
+
+variable "workload_subscription_id" {
+  description = "ID of the subscription for the workload. In this lab it is the same as management_subscription_id (DEC-001)."
+  type        = string
+}
+
+variable "budgets" {
+  description = "Monthly budget amount for each subscription, by subscription name."
+  type        = map(number)
+  default = {
+    sub-logging    = 10
+    sub-management = 25 # USD 5 for state plus USD 20 for the workload (DEC-001)
+  }
+}

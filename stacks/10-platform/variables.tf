@@ -53,3 +53,15 @@ variable "tags" {
     stack   = "10-platform"
   }
 }
+
+variable "policy_effect" {
+  description = "Default effect for the policy baseline. Start with Audit. Step 12 moves to Deny."
+  type        = string
+  default     = "Audit"
+}
+
+variable "policy_effect_overrides" {
+  description = "Effect for each policy key that must differ from policy_effect."
+  type        = map(string)
+  default     = {}
+}

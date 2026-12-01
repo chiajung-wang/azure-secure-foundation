@@ -64,3 +64,18 @@
   - Storage Blob Data Contributor: the admin must not change the archived logs.
 - **Risk accepted:** The admin can read all archived activity logs. Step 7 moves this role to `grp-platform-admins` or `grp-security-readers`.
 - **Check:** `az storage blob list --account-name stlogarch<suffix> -c insights-activity-logs --auth-mode login -o table`
+
+## DEC-005 — The policy baseline uses DoNotEnforce for the NIC policy and allows per-policy effects
+
+- **Date:** 2026-12-01
+- **Scope:** Seven built-in policy assignments on `mg-asf`
+- **Decision:**
+  - `nic-no-public-ip` has no effect parameter. It always denies. In `Audit` mode, the assignment uses `DoNotEnforce`. Azure then reports violations but blocks nothing. In `Deny` mode, the assignment enforces the policy.
+  - `effect_overrides` sets the effect of one policy. Step 12 switches each policy to `Deny` as part of each fix. The other policies stay in `Audit`.
+  - `allowed-locations` allows only `eastasia`. The policy ignores resources with the location `global`.
+- **Need:** Step 12 plants each misconfiguration while the policy only reports it. A policy that always denies would block the plant.
+- **Rejected options:**
+  - Leave out the NIC policy: then Layer 2 has no check for misconfiguration 4.
+  - Write a custom NIC policy with an effect parameter: a built-in policy gets updates from Microsoft.
+- **Risk accepted:** In `Audit` mode, no policy blocks a bad resource. Each policy moves to `Deny` in Step 12.
+- **Check:** `az policy assignment list --scope /providers/Microsoft.Management/managementGroups/mg-asf -o table`

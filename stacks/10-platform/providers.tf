@@ -10,3 +10,5 @@ provider "azurerm" {
   subscription_id     = var.logging_subscription_id
   storage_use_azuread = true
 }
+
+provider "azuread" {}

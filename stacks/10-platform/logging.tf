@@ -27,13 +27,3 @@ module "central_logging" {
     tfstate = data.azurerm_storage_account.tfstate.id
   }
 }
-
-data "azurerm_client_config" "current" {}
-
-# The platform admin can read the archive, but cannot change it (DEC-004).
-resource "azurerm_role_assignment" "admin_archive_reader" {
-  provider             = azurerm.logging
-  scope                = module.central_logging.archive_container_id
-  role_definition_name = "Storage Blob Data Reader"
-  principal_id         = data.azurerm_client_config.current.object_id
-}

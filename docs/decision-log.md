@@ -54,7 +54,7 @@
 ## DEC-004 — The platform admin gets Storage Blob Data Reader on the archive container
 
 - **Date:** 2026-12-01
-- **Principal:** The account that runs Terraform for `10-platform` (the platform admin)
+- **Principal:** `grp-platform-admins`. Before Step 7, the role went to the admin user directly.
 - **Permission:** Storage Blob Data Reader
 - **Scope:** The container `insights-activity-logs` in `stlogarch<suffix>`
 - **Need:** The admin checks that the activity log reaches the archive. Owner on `sub-logging` cannot read blob data, because shared keys are off.
@@ -62,7 +62,7 @@
   - Turn on shared keys: a key gives full access and does not expire.
   - Role at account scope: the admin does not need the other containers.
   - Storage Blob Data Contributor: the admin must not change the archived logs.
-- **Risk accepted:** The admin can read all archived activity logs. Step 7 moves this role to `grp-platform-admins` or `grp-security-readers`.
+- **Risk accepted:** Each member of `grp-platform-admins` can read all archived activity logs.
 - **Check:** `az storage blob list --account-name stlogarch<suffix> -c insights-activity-logs --auth-mode login -o table`
 
 ## DEC-005 — The policy baseline uses DoNotEnforce for the NIC policy and allows per-policy effects
@@ -79,3 +79,117 @@
   - Write a custom NIC policy with an effect parameter: a built-in policy gets updates from Microsoft.
 - **Risk accepted:** In `Audit` mode, no policy blocks a bad resource. Each policy moves to `Deny` in Step 12.
 - **Check:** `az policy assignment list --scope /providers/Microsoft.Management/managementGroups/mg-asf -o table`
+
+## DEC-006 — grp-platform-admins gets Owner on mg-asf
+
+- **Date:** 2026-12-01
+- **Principal:** `grp-platform-admins` (Entra group). The admin account is the only member.
+- **Permission:** Owner
+- **Scope:** `/providers/Microsoft.Management/managementGroups/mg-asf`
+- **Need:** The group runs Terraform for the platform. It makes management groups, policy assignments, role assignments, and diagnostic settings.
+- **Rejected options:**
+  - Owner on each subscription: a new subscription would need a new assignment.
+  - Contributor plus User Access Administrator: the effect is the same as Owner, with two assignments to manage.
+- **Risk accepted:** A stolen admin session controls all subscriptions. MFA and the standing-access choice in DEC-013 apply.
+- **Check:** `az role assignment list --scope /providers/Microsoft.Management/managementGroups/mg-asf -o table`
+
+## DEC-007 — grp-security-readers gets Security Reader and Reader on mg-asf
+
+- **Date:** 2026-12-01
+- **Principal:** `grp-security-readers` (Entra group). It has no members.
+- **Permission:** Security Reader, Reader
+- **Scope:** `mg-asf`
+- **Need:** The group reads Defender for Cloud and Azure Policy findings, and the resource settings behind them.
+- **Rejected options:**
+  - Security Admin: the group must not change security policies or dismiss alerts.
+  - Security Reader only: the group cannot see resource settings to confirm a finding.
+- **Risk accepted:** The group can read all resource settings on `mg-asf`, but no data, secrets, or keys.
+- **Check:** `az role assignment list --scope /providers/Microsoft.Management/managementGroups/mg-asf -o table`
+
+## DEC-008 — grp-workload-devs gets Contributor on rg-notes-workload
+
+- **Date:** 2026-12-01
+- **Principal:** `grp-workload-devs` (Entra group). It has no members.
+- **Permission:** Contributor
+- **Scope:** `rg-notes-workload` in `sub-management` (DEC-001)
+- **Need:** The group deploys and changes the `notes-api` resources.
+- **Rejected options:**
+  - Contributor on the subscription: the group could delete the subscription diagnostic setting and the state storage.
+  - Owner on the resource group: the group could assign roles to itself.
+- **Risk accepted:** The group can delete any resource in the resource group. It cannot read Key Vault secrets or blob data, because those need data-plane roles. It cannot change policy, logging, or RBAC.
+- **Check:** `az role assignment list -g rg-notes-workload -o table`
+
+## DEC-009 — grp-soc-analysts gets Microsoft Sentinel Responder on log-asf-sentinel
+
+- **Date:** 2026-12-01
+- **Principal:** `grp-soc-analysts` (Entra group). It has no members.
+- **Permission:** Microsoft Sentinel Responder
+- **Scope:** The workspace `log-asf-sentinel` in `sub-logging`
+- **Need:** The group reads, assigns, and closes incidents.
+- **Rejected options:**
+  - Microsoft Sentinel Contributor: the group could change or delete analytics rules.
+  - Microsoft Sentinel Reader: the group could not handle incidents.
+- **Risk accepted:** The group can close an incident without action.
+- **Check:** `az role assignment list --scope <workspace-id> -o table`
+
+## DEC-010 — id-notes-api gets Storage Blob Data Contributor on one container (Step 9)
+
+- **Date:** 2026-12-01 (designed). Step 9 assigns the role.
+- **Principal:** `id-notes-api` (user-assigned managed identity)
+- **Permission:** Storage Blob Data Contributor
+- **Scope:** The container `notes` in `stnotes<suffix>`
+- **Need:** The app creates, reads, and deletes note blobs.
+- **Rejected options:**
+  - Storage account key in app config: a key gives full access and does not expire.
+  - Role at storage account scope: the app does not need the other containers.
+  - Storage Blob Data Owner: the app does not need to change ACLs.
+- **Risk accepted:** The app can delete any note in the container.
+- **Check:** `az role assignment list --assignee <principal-id> --all -o table`
+
+## DEC-011 — id-notes-api gets Key Vault Secrets User on one secret (Step 9)
+
+- **Date:** 2026-12-01 (designed). Step 9 assigns the role.
+- **Principal:** `id-notes-api` (user-assigned managed identity)
+- **Permission:** Key Vault Secrets User
+- **Scope:** The secret `notes-api-config` in `kv-notes-<suffix>`
+- **Need:** The app reads one config secret at startup.
+- **Rejected options:**
+  - Role at Key Vault scope: the app could read every secret in the vault.
+  - Key Vault access policy: the vault uses RBAC, so the role log and the policy baseline cover it.
+- **Risk accepted:** The app can read the secret value. It cannot change it.
+- **Check:** `az role assignment list --assignee <principal-id> --all -o table`
+
+## DEC-012 — id-notes-cmk gets Key Vault Crypto Service Encryption User on one key (Step 9)
+
+- **Date:** 2026-12-01 (designed). Step 9 assigns the role.
+- **Principal:** `id-notes-cmk` (user-assigned managed identity)
+- **Permission:** Key Vault Crypto Service Encryption User
+- **Scope:** The key `cmk-notes` in `kv-notes-<suffix>`
+- **Need:** The storage account wraps and unwraps its encryption key with `cmk-notes`.
+- **Rejected options:**
+  - Use `id-notes-api` for the CMK: one identity per job keeps each role small (rule 2).
+  - Key Vault Crypto User: it also allows encrypt, decrypt, sign, and verify.
+- **Risk accepted:** If someone removes this role, the storage account cannot read its data.
+- **Check:** `az role assignment list --assignee <principal-id> --all -o table`
+
+## DEC-013 — The lab uses standing admin access, not PIM
+
+- **Date:** 2026-12-01
+- **Decision:** `grp-platform-admins` has active Owner on `mg-asf`. The lab does not use Privileged Identity Management.
+- **Need:** PIM needs Entra ID P2. The P2 trial ends after 30 days, and the project takes about 8 weeks.
+- **Rejected options:**
+  - Start a P2 trial: PIM would stop in the middle of the project.
+  - Buy P2: the cost is too high for a lab with one admin.
+- **Production design:** Make `grp-platform-admins` eligible for Owner. Each session activates the role with a reason, approval, and a time limit.
+- **Risk accepted:** A stolen admin session has Owner at once. MFA protects the admin account.
+- **Check:** `az role assignment list --scope /providers/Microsoft.Management/managementGroups/mg-asf -o table` shows an active assignment.
+
+## DEC-014 — The platform stack keeps rg-notes-workload
+
+- **Date:** 2026-12-01
+- **Decision:** `10-platform` makes `rg-notes-workload`. `20-workload` reads it with a data source.
+- **Need:** The daily `terraform destroy` of `20-workload` must not delete the `grp-workload-devs` role on the resource group.
+- **Rejected options:**
+  - Make the resource group in `20-workload`: each destroy deletes the role, and each apply needs a platform admin to add it again.
+- **Risk accepted:** An empty resource group stays after each session. It costs nothing.
+- **Check:** `terraform -chdir=stacks/20-workload destroy` leaves `rg-notes-workload` and its role assignment.

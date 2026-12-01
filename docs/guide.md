@@ -55,7 +55,7 @@ This guide uses the values below in all code and commands. If your values are di
 
 | Input | Value in this guide | Where to find your value |
 |---|---|---|
-| Region | `eastus` | `az monitor log-analytics workspace show -g <rg> -n <name> --query location -o tsv` |
+| Region | `eastasia` | `az monitor log-analytics workspace show -g <rg> -n <name> --query location -o tsv` |
 | Sentinel workspace name | `log-asf-sentinel` | **Log Analytics workspaces** in the Azure portal |
 | Sentinel workspace resource group | `rg-logging` | The same page |
 | Subscription that holds the workspace | becomes `sub-logging` | `az account show --query name` |
@@ -70,11 +70,11 @@ Use the same region as the workspace for all resources in this project.
 2. Make the resource group and the workspace:
 
    ```bash
-   az group create --name rg-logging --location eastus
+   az group create --name rg-logging --location eastasia
    az monitor log-analytics workspace create \
      --resource-group rg-logging \
      --workspace-name log-asf-sentinel \
-     --location eastus \
+     --location eastasia \
      --retention-time 30
    ```
 
@@ -179,7 +179,7 @@ Use these names in all steps. Add a random suffix where Azure needs a globally u
 
 | Item | Name |
 |---|---|
-| Region | `eastus` (the same region as `log-asf-sentinel`) |
+| Region | `eastasia` (the same region as `log-asf-sentinel`) |
 | Root management group | `mg-asf` |
 | Child management groups | `mg-platform`, `mg-workloads` |
 | State resource group | `rg-tfstate` |
@@ -518,7 +518,7 @@ flowchart TB
 6. Turn on Defender for Cloud Foundational CSPM on all three subscriptions. It is on by default and free. Do not turn on a paid plan.
 7. Run `terraform apply`.
 
-> **NOTE:** The storage account for diagnostic logs must be in the same region as the source resource. Keep everything in `eastus`.
+> **NOTE:** The storage account for diagnostic logs must be in the same region as the source resource. Keep everything in `eastasia`.
 
 **Check:** Wait 15 minutes. Then run this query in Sentinel. Each subscription returns rows:
 

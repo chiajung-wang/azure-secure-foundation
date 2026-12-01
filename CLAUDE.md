@@ -8,7 +8,7 @@ Azure secure foundation in Terraform. The step-by-step plan is in `docs/guide.md
 
 - Three stacks, each with its own state: `stacks/00-bootstrap`, `stacks/10-platform`, `stacks/20-workload`.
 - Shared modules go in `modules/<name>/`. A stack calls modules. A module does not call a stack.
-- Names come from guide section 1.5. Region is `eastus`. Root management group is `mg-asf`.
+- Names come from guide section 1.5. Region is `eastasia`. Root management group is `mg-asf`.
 
 ## Hard rules
 

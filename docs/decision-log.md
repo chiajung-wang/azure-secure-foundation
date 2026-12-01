@@ -19,3 +19,20 @@
   - Misconfiguration 6 deletes the `activity-to-central` setting on `sub-management`, not on `sub-workload`.
   - One budget covers state and workload costs. It is USD 25 a month (USD 5 for state plus USD 20 for the workload).
 - **Check:** `az group show -n rg-notes-workload --subscription sub-management --query id -o tsv`
+
+## DEC-002 — The state storage account skips five Checkov checks
+
+- **Date:** 2026-12-01
+- **Resource:** `sttfstate<suffix>` in `rg-tfstate`, `sub-management`
+- **Decision:** Fix one Checkov check. Skip five checks with a reason in the code.
+- **Fixed:**
+  - `CKV_AZURE_206`: The account uses GZRS, not LRS. The guide uses LRS. GZRS keeps the state if one zone or the region fails. The extra cost is cents a month.
+- **Skipped:**
+  - `CKV_AZURE_59`, public network access: Terraform runs from a laptop with no VPN. Shared keys are off, so each request needs an Entra ID token and a data role.
+  - `CKV2_AZURE_33`, private endpoint: A private endpoint needs a VPN or Bastion to reach it. The guide forbids paid network services.
+  - `CKV2_AZURE_1`, customer-managed key: A CMK needs a Key Vault before the state exists. Microsoft-managed keys encrypt the data at rest.
+  - `CKV_AZURE_33`, queue logging: The account has no queues.
+  - `CKV2_AZURE_21`, blob read logging: Step 5 sends the storage logs to the central workspace.
+- **Production design:** A private endpoint, public network access off, and a self-hosted CI runner in the virtual network.
+- **Risk accepted:** The storage endpoint is on the internet. A stolen Entra ID token for an account with the data role can read the state.
+- **Check:** `checkov -d stacks/00-bootstrap --compact`

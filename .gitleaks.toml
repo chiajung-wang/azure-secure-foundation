@@ -1,0 +1,10 @@
+title = "azure-secure-foundation gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Paths that hold no real secrets"
+paths = [
+  '''docs/results/.*\.(png|jpg|jpeg)$''',
+]

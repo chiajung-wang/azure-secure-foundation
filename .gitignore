@@ -1,0 +1,42 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+crash.*.log
+.terraform.lock.hcl.bak
+*.tfplan
+tfplan*
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Scanner scratch output (commit curated results under docs/results/ only)
+output/
+.checkov.baseline.tmp
+
+# Python (notes-api)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

@@ -30,3 +30,31 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = false
 }
+
+variable "logging_subscription_id" {
+  description = "ID of sub-logging. It holds the Sentinel workspace."
+  type        = string
+}
+
+variable "my_public_ip" {
+  description = "Public IPv4 address of the machine that runs Terraform. The Key Vault firewall allows it. Do not commit it."
+  type        = string
+}
+
+variable "workspace_name" {
+  description = "Name of the Sentinel workspace in sub-logging."
+  type        = string
+  default     = "log-asf-sentinel"
+}
+
+variable "workspace_resource_group_name" {
+  description = "Resource group of the Sentinel workspace."
+  type        = string
+  default     = "rg-logging"
+}
+
+variable "admin_group_name" {
+  description = "Entra group that manages Key Vault keys and secrets with Terraform."
+  type        = string
+  default     = "grp-platform-admins"
+}

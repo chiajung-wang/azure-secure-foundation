@@ -222,3 +222,23 @@
   - Keep the NAT gateway on all the time: it adds cost and risk with no need after the install.
 - **Risk accepted:** Without the NAT gateway, the VM cannot install updates. Destroy the workload stack after each session, so each VM lives only a few hours.
 - **Check:** `az network vnet subnet show -g rg-notes-workload --vnet-name vnet-workload -n snet-app --query defaultOutboundAccess` returns `false`.
+
+## DEC-017 — Key Vault and app storage settings for the lab
+
+- **Date:** 2026-12-02
+- **Scope:** `kv-notes-<suffix>` and `stnotes<suffix>` in `rg-notes-workload`
+- **Decisions:**
+  - The Key Vault keeps public network access on, with `default_action = "Deny"`. Only the IP of the Terraform machine can reach it. Terraform on the laptop must reach the data plane to make the key and the secret. `terraform.tfvars` holds the IP, and git ignores it.
+  - `grp-platform-admins` gets Key Vault Crypto Officer and Key Vault Secrets Officer on the vault. These roles manage keys and secrets. Key Vault Administrator also changes access, so we reject it.
+  - `cmk-notes` is a software key. An HSM key needs the Premium tier.
+  - The key and the secret expire after 90 days. The key rotates 30 days before it expires.
+  - The storage account has no public network access. Terraform reads it through the management plane only (`data_plane_available = false`).
+  - The storage account uses GZRS, not LRS, for the same reason as DEC-002.
+- **Rejected options:**
+  - Key Vault public network access off: Terraform on the laptop could not manage the key or the secret. It would need a VPN or a runner in the virtual network.
+- **Production design:** Public network access off. A CI runner in the virtual network manages keys and secrets through the private endpoint.
+- **Risk accepted:**
+  - The policy `kv-no-public-net` reports the Key Vault as non-compliant in the baseline.
+  - If your public IP changes, update `my_public_ip` before the next plan.
+  - Purge protection keeps each deleted vault for 7 days. Each workload apply makes a new suffix, so names do not collide.
+- **Check:** `az storage account show -n stnotes<suffix> --query "{cmk:encryption.keySource, sharedKey:allowSharedKeyAccess, public:publicNetworkAccess}"`

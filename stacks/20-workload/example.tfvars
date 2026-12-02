@@ -1,1 +1,3 @@
 workload_subscription_id = "00000000-0000-0000-0000-000000000000"
+logging_subscription_id  = "00000000-0000-0000-0000-000000000000"
+my_public_ip             = "203.0.113.10"

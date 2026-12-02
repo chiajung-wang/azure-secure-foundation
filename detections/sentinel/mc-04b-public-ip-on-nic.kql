@@ -1,0 +1,9 @@
+// MC-04b: A network interface gets a public IP address. ATT&CK T1133.
+// The workload design has no public IP on any NIC (DEC-016).
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.NETWORK/NETWORKINTERFACES/WRITE"
+| extend props = parse_json(tostring(Properties_d.requestbody)).properties
+| mv-expand ipconfig = props.ipConfigurations
+| where isnotnull(ipconfig.properties.publicIPAddress)
+| extend PublicIpId = tostring(ipconfig.properties.publicIPAddress.id)
+| project TimeGenerated, Caller, CallerIpAddress, PublicIpId, ActivityStatusValue, _ResourceId

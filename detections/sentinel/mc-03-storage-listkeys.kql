@@ -1,0 +1,6 @@
+// MC-03: Someone reads the storage account keys. ATT&CK T1552.001.
+// All accounts in this project have shared keys off, so any listKeys call is suspect.
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION"
+| where ActivityStatusValue =~ "Success"
+| project TimeGenerated, Caller, CallerIpAddress, ActivityStatusValue, _ResourceId

@@ -1,0 +1,10 @@
+// MC-01: A storage account or a blob container allows anonymous public access.
+// ATT&CK T1530. Catches the account setting and a container that is made public.
+AzureActivity
+| where OperationNameValue in~ (
+    "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
+    "MICROSOFT.STORAGE/STORAGEACCOUNTS/BLOBSERVICES/CONTAINERS/WRITE")
+| extend props = parse_json(tostring(Properties_d.requestbody)).properties
+| where tobool(props.allowBlobPublicAccess) == true
+    or tostring(props.publicAccess) in~ ("Blob", "Container")
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ActivityStatusValue, _ResourceId

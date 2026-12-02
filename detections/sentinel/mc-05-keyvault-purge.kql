@@ -1,0 +1,5 @@
+// MC-05: Someone purges a deleted Key Vault. The keys and secrets are gone for good.
+// ATT&CK T1485. With a CMK in the vault, the encrypted data is lost too.
+AzureActivity
+| where OperationNameValue has "MICROSOFT.KEYVAULT/LOCATIONS/DELETEDVAULTS/PURGE"
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ActivityStatusValue, _ResourceId

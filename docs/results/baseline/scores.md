@@ -12,6 +12,7 @@
 | 1 | gitleaks | 13 commits, no leaks |
 | 2 | Azure Policy (7 baseline assignments on `mg-asf`) | 1 non-compliant resource: the Key Vault in `kv-no-public-net` (expected, DEC-017) |
 | 3 | Prowler | 82 passed, 108 failed (59 high, 44 medium, 5 low), 1 manual |
+| 4 | Sentinel | Not active at baseline. Sentinel was not on for the workspace (DEC-019). Terraform turned it on and deployed the rules after the baseline. |
 | 3 | Defender for Cloud secure score | Pending. Defender had no score for either subscription on 2026-12-02. Record it after 24 hours. |
 
 ## Defender for Cloud secure score

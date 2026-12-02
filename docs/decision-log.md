@@ -265,3 +265,22 @@
   - The `uv` download uses the latest release. A hash check proves the file is complete, but not who made it.
   - The SSH private key has no passphrase. The VM has no public IP, so the key works only from inside the virtual network.
 - **Check:** `az vm show -g rg-notes-workload -n vm-notes --query "{encAtHost:securityProfile.encryptionAtHost, secureBoot:securityProfile.uefiSettings.secureBootEnabled}"`
+
+## DEC-019 — Terraform turns on Sentinel and deploys the detection rules
+
+- **Date:** 2026-12-02
+- **Scope:** `log-asf-sentinel` in `sub-logging`
+- **Decisions:**
+  - Terraform manages the Sentinel onboarding with `azurerm_sentinel_log_analytics_workspace_onboarding`. It still does not manage the workspace.
+  - Each detection rule is a `.kql` file in `detections/sentinel/`. Terraform deploys the files as scheduled rules.
+  - MC-03 (`listKeys`) has Low severity. MC-03b (use of a key or SAS) has High severity.
+  - The heartbeat rule MC-06b uses a 24-hour window, not 6 hours.
+- **Need:**
+  - In section 0, the onboarding API returned success, but Sentinel was not on in `eastasia`. The Step 5 check used plain Log Analytics, so it did not find the gap. Terraform now records the onboarding and finds drift.
+  - The `azurerm` provider and Prowler call `listKeys` on each run, even when shared keys are off. In the first 7 days, all 18 `listKeys` calls came from these tools. Shared keys off blocks the use of a key, not the read.
+  - A lab subscription can have no changes for more than 6 hours.
+- **Rejected options:**
+  - Remove the `listKeys` rule: a real attacker also reads keys first.
+  - Turn Sentinel on again with the API: the gap could come back without a record.
+- **Risk accepted:** MC-03 makes Low alerts during normal Terraform runs. Sentinel bills the ingested data except `AzureActivity`. The 0.5 GB daily cap limits the cost.
+- **Check:** `az rest --method get --url "<workspace-id>/providers/Microsoft.SecurityInsights/alertRules?api-version=2024-03-01" --query "value[].name"`

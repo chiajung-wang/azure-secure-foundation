@@ -27,3 +27,10 @@ module "central_logging" {
     tfstate = data.azurerm_storage_account.tfstate.id
   }
 }
+
+# Turns on Microsoft Sentinel for the workspace. Terraform does not manage the
+# workspace itself (Step 5), but it manages the Sentinel onboarding (DEC-019).
+resource "azurerm_sentinel_log_analytics_workspace_onboarding" "this" {
+  provider     = azurerm.logging
+  workspace_id = data.azurerm_log_analytics_workspace.sentinel.id
+}

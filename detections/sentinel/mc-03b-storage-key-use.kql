@@ -1,0 +1,5 @@
+// MC-03b: A blob request uses an account key or a SAS token, not Entra ID.
+// ATT&CK T1552.001. All accounts in this project use Entra ID only.
+StorageBlobLogs
+| where AuthenticationType in~ ("AccountKey", "SAS")
+| project TimeGenerated, AccountName, OperationName, AuthenticationType, StatusCode, CallerIpAddress, Uri, _ResourceId

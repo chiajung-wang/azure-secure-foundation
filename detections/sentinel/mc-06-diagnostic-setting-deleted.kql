@@ -1,0 +1,7 @@
+// MC-06: Someone deletes a diagnostic setting. ATT&CK T1562.008.
+// If the deleted setting is the activity log export, this event may not arrive.
+// MC-06b covers that case.
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE"
+| where ActivityStatusValue in~ ("Success", "Start")
+| project TimeGenerated, Caller, CallerIpAddress, ActivityStatusValue, _ResourceId

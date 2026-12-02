@@ -1,0 +1,10 @@
+// MC-06b: A subscription sends no activity log for 24 hours. ATT&CK T1562.008.
+// Terraform puts the subscription IDs in this query. The IDs are not in the repo.
+// Expected noise: a lab subscription with no changes for a full day.
+let expected = dynamic(${subscription_ids});
+AzureActivity
+| where TimeGenerated > ago(24h)
+| summarize LastSeen = max(TimeGenerated) by SubscriptionId = tolower(SubscriptionId)
+| join kind=rightouter (print SubscriptionId = expected | mv-expand SubscriptionId to typeof(string) | extend SubscriptionId = tolower(SubscriptionId)) on SubscriptionId
+| project SubscriptionId = SubscriptionId1, LastSeen
+| where isnull(LastSeen)

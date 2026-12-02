@@ -1,0 +1,24 @@
+// MC-04: An NSG rule allows inbound SSH (port 22) from the internet. ATT&CK T1133.
+// Reads a single rule write and a full NSG write. Catches "*", port ranges, and any-source prefixes.
+let any_source = dynamic(["*", "internet", "any", "0.0.0.0/0"]);
+let covers22 = (p: string) {
+    p == "*" or p == "22"
+    or (p has "-" and toint(split(p, "-")[0]) <= 22 and toint(split(p, "-")[1]) >= 22)
+};
+AzureActivity
+| where OperationNameValue in~ (
+    "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE",
+    "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/WRITE")
+| extend props = parse_json(tostring(Properties_d.requestbody)).properties
+| extend rules = iff(isnotnull(props.securityRules), props.securityRules, pack_array(bag_pack("properties", props)))
+| mv-expand rule = rules
+| extend r = rule.properties
+| where tostring(r.direction) =~ "Inbound" and tostring(r.access) =~ "Allow"
+| extend sources = array_concat(pack_array(tostring(r.sourceAddressPrefix)), iff(isnull(r.sourceAddressPrefixes), dynamic([]), r.sourceAddressPrefixes))
+| extend ports = array_concat(pack_array(tostring(r.destinationPortRange)), iff(isnull(r.destinationPortRanges), dynamic([]), r.destinationPortRanges))
+| mv-expand src = sources to typeof(string)
+| where tolower(src) in (any_source)
+| mv-expand port = ports to typeof(string)
+| where covers22(port)
+| summarize arg_max(TimeGenerated, *) by _ResourceId, RuleName = tostring(rule.name), CorrelationId
+| project TimeGenerated, Caller, CallerIpAddress, RuleName, src, port, ActivityStatusValue, _ResourceId

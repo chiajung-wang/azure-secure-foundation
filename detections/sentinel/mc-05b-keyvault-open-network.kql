@@ -1,0 +1,10 @@
+// MC-05b: A Key Vault is made or changed with public network access and no default deny,
+// or with purge protection off. ATT&CK T1530, T1485.
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.KEYVAULT/VAULTS/WRITE"
+| extend props = parse_json(tostring(Properties_d.requestbody)).properties
+| extend OpenNetwork = tostring(props.publicNetworkAccess) !~ "Disabled"
+    and tostring(props.networkAcls.defaultAction) !~ "Deny"
+| extend NoPurgeProtection = tobool(props.enablePurgeProtection) != true
+| where isnotnull(props) and (OpenNetwork or NoPurgeProtection)
+| project TimeGenerated, Caller, CallerIpAddress, OpenNetwork, NoPurgeProtection, ActivityStatusValue, _ResourceId

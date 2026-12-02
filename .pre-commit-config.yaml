@@ -4,9 +4,12 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^docs/results/ # Keep scanner output as the tools wrote it.
       - id: end-of-file-fixer
+        exclude: ^docs/results/
       - id: check-merge-conflict
       - id: check-added-large-files
+        args: [--maxkb=1024] # Prowler CSV output is about 700 KB.
       - id: detect-private-key
 
   - repo: https://github.com/antonbabenko/pre-commit-terraform

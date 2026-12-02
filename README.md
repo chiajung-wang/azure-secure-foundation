@@ -17,7 +17,8 @@ Work in progress. See [docs/guide.md](docs/guide.md) for the full plan.
 | `stacks/20-workload/` | The network, Key Vault, storage, identities, and VM. Destroy it after each session. |
 | `modules/` | Reusable modules for the stacks. |
 | `app/notes-api/` | The small Python sample app. |
-| `detections/sentinel/` | KQL analytics rules. |
+| `detections/sentinel/` | KQL rules that Terraform deploys to Sentinel. |
+| `scripts/` | Helper scripts, for example the script that removes IDs from scanner output. |
 | `docs/` | Architecture, IAM model, decision log, misconfiguration record, and scanner results. |
 
 ## Safety

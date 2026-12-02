@@ -17,6 +17,7 @@ This document describes who can do what in the lab, and why. Each role assignmen
 |---|---|---|---|---|
 | `grp-platform-admins` | Entra group | Owner | `mg-asf` | DEC-006 |
 | `grp-platform-admins` | Entra group | Storage Blob Data Reader | Container `insights-activity-logs` | DEC-004 |
+| `grp-platform-admins` | Entra group | Key Vault Crypto Officer, Key Vault Secrets Officer | `kv-notes-<suffix>` | DEC-017 |
 | `grp-security-readers` | Entra group | Security Reader, Reader | `mg-asf` | DEC-007 |
 | `grp-workload-devs` | Entra group | Contributor | `rg-notes-workload` | DEC-008 |
 | `grp-soc-analysts` | Entra group | Microsoft Sentinel Responder | `log-asf-sentinel` | DEC-009 |
@@ -41,6 +42,7 @@ flowchart LR
   end
   PA -- "Owner" --> MG["mg-asf"]
   PA -- "Blob Data Reader" --> ARC["container: insights-activity-logs"]
+  PA -- "Crypto Officer + Secrets Officer" --> KV["kv-notes"]
   SR -- "Security Reader + Reader" --> MG
   WD -- "Contributor" --> RG["rg-notes-workload"]
   SOC -- "Sentinel Responder" --> LAW["log-asf-sentinel"]

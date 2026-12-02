@@ -1,3 +1,4 @@
+# tflint-ignore: azurerm_resources_missing_prevent_destroy # Workload data. The stack is destroyed after each session (DEC-014).
 resource "azurerm_storage_account" "this" {
   # checkov:skip=CKV_AZURE_33:The account has no queues.
   name                              = var.name
@@ -40,6 +41,7 @@ resource "azurerm_storage_account" "this" {
 
 # storage_account_id uses the management plane. The account has no public
 # network access, so a data-plane call from the laptop fails.
+# tflint-ignore: azurerm_resources_missing_prevent_destroy # Workload data. The stack is destroyed after each session (DEC-014).
 resource "azurerm_storage_container" "this" {
   # checkov:skip=CKV2_AZURE_21:The blob-to-central diagnostic setting sends blob read logs. Checkov does not detect it.
   for_each = toset(var.containers)

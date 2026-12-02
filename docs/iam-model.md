@@ -67,3 +67,24 @@ These role assignments go to users, not groups. They break rule 1.
 | Admin account | Storage Blob Data Contributor | `sttfstate<suffix>` | The bootstrap stack makes it before any group exists. It keeps state access if a group change fails. |
 | Admin account | Owner | `sub-logging`, `sub-management` | Step 2 gave these by hand, before `grp-platform-admins` existed. |
 | Personal Microsoft account | Owner | `sub-logging`, `sub-management` | This account made the subscriptions. It also owns the billing account. |
+
+## Test results (Step 10)
+
+Date: 2026-12-02. `smoke_test.py` ran on `vm-notes` through Run Command, with the `id-notes-api` identity.
+
+| Test | Kind | Expected | Result |
+|---|---|---|---|
+| `POST /notes` | Positive | `201` | `201`, pass |
+| `GET /notes/{id}` returns the text | Positive | `200` and the text | `200` and `hello`, pass |
+| `DELETE /notes/{id}` | Positive | `204` | `204`, pass |
+| Read a blob in the container `restricted` | Negative | `403` | `403`, pass |
+| Read the secret `notes-api-other` | Negative | `403` | `403`, pass |
+| List the storage account keys (`listKeys`) | Negative | `403` | `403`, pass |
+
+Each negative test failed with `403`. This proves that `id-notes-api` has only the roles that it needs:
+
+- Storage Blob Data Contributor applies to the `notes` container only.
+- Key Vault Secrets User applies to the `notes-api-config` secret only.
+- The identity has no control-plane role, so it cannot list the storage account keys.
+
+The `listKeys` test needs the NAT gateway, because the call goes to Azure Resource Manager. After the test, the NAT gateway was turned off. The app then made, read, and deleted a note through the private endpoints only. A request from the VM to `https://github.com` timed out.

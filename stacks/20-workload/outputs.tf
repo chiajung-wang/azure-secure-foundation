@@ -12,3 +12,8 @@ output "storage_account_name" {
   description = "Name of the app storage account."
   value       = module.secure_storage.name
 }
+
+output "vm_private_ip" {
+  description = "Private IP address of vm-notes."
+  value       = module.vm.private_ip_address
+}

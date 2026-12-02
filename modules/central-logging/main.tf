@@ -29,6 +29,10 @@ resource "azurerm_storage_account" "archive" {
       days = 14
     }
   }
+
+  lifecycle {
+    prevent_destroy = true # Platform data. Never delete it with Terraform.
+  }
 }
 
 # Azure Monitor always writes the activity log to this container name.
@@ -37,6 +41,10 @@ resource "azurerm_storage_container" "archive" {
   name                  = "insights-activity-logs"
   storage_account_id    = azurerm_storage_account.archive.id
   container_access_type = "private"
+
+  lifecycle {
+    prevent_destroy = true # Platform data. Never delete it with Terraform.
+  }
 }
 
 resource "azurerm_storage_container_immutability_policy" "archive" {

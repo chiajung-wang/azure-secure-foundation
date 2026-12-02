@@ -1,0 +1,67 @@
+#cloud-config
+# Installs notes-api with no apt packages. The NSG allows outbound HTTPS only,
+# and the Ubuntu mirror uses HTTP. uv comes from GitHub over HTTPS.
+package_update: false
+package_upgrade: false
+
+users:
+  - default
+  - name: notesapi
+    system: true
+    shell: /usr/sbin/nologin
+    no_create_home: true
+
+write_files:
+  - path: /opt/notes-api/app.py
+    encoding: b64
+    content: ${app_py}
+    permissions: "0644"
+  - path: /opt/notes-api/requirements.txt
+    encoding: b64
+    content: ${requirements_txt}
+    permissions: "0644"
+  - path: /opt/notes-api/smoke_test.py
+    encoding: b64
+    content: ${smoke_test_py}
+    permissions: "0644"
+  - path: /etc/notes-api.env
+    permissions: "0644"
+    content: |
+      AZURE_CLIENT_ID=${client_id}
+      KEY_VAULT_URI=${key_vault_uri}
+      CONFIG_SECRET_NAME=notes-api-config
+  - path: /etc/systemd/system/notes-api.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=notes-api
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      User=notesapi
+      Group=notesapi
+      EnvironmentFile=/etc/notes-api.env
+      ExecStart=/opt/notes-api/.venv/bin/uvicorn app:app --app-dir /opt/notes-api --host 127.0.0.1 --port 8080
+      Restart=on-failure
+      RestartSec=5
+      NoNewPrivileges=true
+      ProtectSystem=strict
+      ProtectHome=true
+      PrivateTmp=true
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - set -eu
+  - mkdir -p /tmp/uv && cd /tmp/uv
+  - curl -fsSLO https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.tar.gz
+  - curl -fsSLO https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+  - sha256sum -c uv-x86_64-unknown-linux-gnu.tar.gz.sha256
+  - tar -xzf uv-x86_64-unknown-linux-gnu.tar.gz --strip-components=1
+  - UV_CACHE_DIR=/tmp/uv/cache ./uv venv --python /usr/bin/python3 /opt/notes-api/.venv
+  - UV_CACHE_DIR=/tmp/uv/cache ./uv pip install --python /opt/notes-api/.venv/bin/python -r /opt/notes-api/requirements.txt
+  - rm -rf /tmp/uv
+  - systemctl daemon-reload
+  - systemctl enable --now notes-api

@@ -242,3 +242,26 @@
   - If your public IP changes, update `my_public_ip` before the next plan.
   - Purge protection keeps each deleted vault for 7 days. Each workload apply makes a new suffix, so names do not collide.
 - **Check:** `az storage account show -n stnotes<suffix> --query "{cmk:encryption.keySource, sharedKey:allowSharedKeyAccess, public:publicNetworkAccess}"`
+
+## DEC-018 — vm-notes settings and the install method for notes-api
+
+- **Date:** 2026-12-02
+- **Scope:** `vm-notes` and the `20-workload` stack
+- **Decisions:**
+  - The VM size is `Standard_D2als_v6` (2 vCPUs, 4 GB). `eastasia` does not offer `Standard_B1s`. The B-series v2 families have a quota of 0 in `sub-management`, and the Dalv6 family has a quota of 10. This size costs about 8 times more than `Standard_B2ats_v2`, about USD 0.08 to 0.10 an hour.
+  - The VM uses the NVMe disk controller, because v6 sizes support NVMe only.
+  - The VM uses Trusted Launch (secure boot and vTPM) and encryption at host. Step 10 registered the `EncryptionAtHost` feature on `sub-management`.
+  - The VM has no public IP. Password authentication is off. The SSH key is in `~/.ssh/asf_vm_ed25519` on the laptop. Tests use Run Command, not SSH.
+  - Extension operations stay on. Run Command uses the VM extension handler. Checkov `CKV_AZURE_50` is skipped for this reason.
+  - cloud-init installs no apt packages. The NSG allows outbound HTTPS only, and the Ubuntu mirror uses HTTP. cloud-init downloads `uv` from GitHub over HTTPS, checks its SHA-256 hash, and installs the Python packages with it.
+  - The NAT gateway is on only while cloud-init installs the app. Apply with `-var enable_nat_gateway=true`, wait for the app, then apply again without it.
+  - The app runs as the system user `notesapi` with systemd hardening. It listens on `127.0.0.1:8080` only.
+  - The stack adds the container `restricted` and the secret `notes-api-other` for the negative tests. `id-notes-api` has no role on them.
+- **Rejected options:**
+  - Allow outbound HTTP port 80 for apt: it opens one more port to the internet.
+  - Bake a custom image: it adds an image pipeline that the lab does not need.
+  - Wait for a Basv2 quota request: the time is unknown. A later change to `Standard_B2ats_v2` needs only the `size` and `disk_controller_type` variables.
+- **Risk accepted:**
+  - The `uv` download uses the latest release. A hash check proves the file is complete, but not who made it.
+  - The SSH private key has no passphrase. The VM has no public IP, so the key works only from inside the virtual network.
+- **Check:** `az vm show -g rg-notes-workload -n vm-notes --query "{encAtHost:securityProfile.encryptionAtHost, secureBoot:securityProfile.uefiSettings.secureBootEnabled}"`

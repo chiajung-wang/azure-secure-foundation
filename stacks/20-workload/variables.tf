@@ -58,3 +58,9 @@ variable "admin_group_name" {
   type        = string
   default     = "grp-platform-admins"
 }
+
+variable "ssh_public_key_path" {
+  description = "Path to the SSH public key for vm-notes. Tests use Run Command, not SSH."
+  type        = string
+  default     = "~/.ssh/asf_vm_ed25519.pub"
+}

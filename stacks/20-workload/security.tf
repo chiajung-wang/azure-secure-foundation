@@ -25,6 +25,10 @@ module "key_vault" {
       storage_account = "stnotes${random_string.suffix.result}"
       container       = "notes"
     })
+    # Negative test: id-notes-api must not read this secret (Step 10).
+    notes-api-other = jsonencode({
+      purpose = "negative test only"
+    })
   }
 }
 
@@ -53,6 +57,7 @@ module "secure_storage" {
   pe_subnet_id           = module.network.pe_subnet_id
   private_dns_zone_id    = module.network.private_dns_zone_ids["blob"]
   workspace_id           = data.azurerm_log_analytics_workspace.sentinel.id
+  containers             = ["notes", "restricted"] # restricted: negative test only (Step 10)
   tags                   = var.tags
 
   depends_on = [time_sleep.cmk_rbac]

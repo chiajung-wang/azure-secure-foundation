@@ -1,3 +1,4 @@
+# tflint-ignore: azurerm_resources_missing_prevent_destroy # Workload data. The stack is destroyed after each session (DEC-014).
 resource "azurerm_key_vault" "this" {
   # checkov:skip=CKV_AZURE_189:Public network access stays on with default deny. Terraform on the laptop needs the data plane. See DEC-017.
   name                          = var.name
@@ -39,6 +40,7 @@ resource "time_offset" "expiry" {
   offset_days = 90
 }
 
+# tflint-ignore: azurerm_resources_missing_prevent_destroy # Workload data. The stack is destroyed after each session (DEC-014).
 resource "azurerm_key_vault_key" "cmk" {
   # checkov:skip=CKV_AZURE_112:Software key. An HSM key needs the Premium tier. See DEC-017.
   name            = var.cmk_name

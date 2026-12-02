@@ -39,6 +39,10 @@ resource "azurerm_storage_account" "tfstate" {
       days = 14
     }
   }
+
+  lifecycle {
+    prevent_destroy = true # Platform data. Never delete it with Terraform.
+  }
 }
 
 resource "azurerm_storage_container" "tfstate" {
@@ -46,6 +50,10 @@ resource "azurerm_storage_container" "tfstate" {
   name                  = "tfstate"
   storage_account_id    = azurerm_storage_account.tfstate.id # Management plane, no keys
   container_access_type = "private"
+
+  lifecycle {
+    prevent_destroy = true # Platform data. Never delete it with Terraform.
+  }
 }
 
 resource "azurerm_role_assignment" "me_state" {

@@ -193,3 +193,32 @@
   - Make the resource group in `20-workload`: each destroy deletes the role, and each apply needs a platform admin to add it again.
 - **Risk accepted:** An empty resource group stays after each session. It costs nothing.
 - **Check:** `terraform -chdir=stacks/20-workload destroy` leaves `rg-notes-workload` and its role assignment.
+
+## DEC-015 — Outbound traffic uses NSG rules, not an FQDN allowlist
+
+- **Date:** 2026-12-02
+- **Scope:** `nsg-snet-app` on `snet-app` in `vnet-workload`
+- **Decision:** The NSG allows outbound HTTPS to the virtual network and to the `AzureMonitor` service tag only. If `enable_nat_gateway` is true, it also allows HTTPS to `Internet`.
+- **Need:** Limit data theft and command-and-control traffic from `vm-notes`.
+- **Gap:** An NSG filters by IP address and service tag. It cannot filter by domain name. With the NAT gateway on, the VM can reach any HTTPS site.
+- **Rejected options:**
+  - Azure Firewall with an FQDN allowlist: it costs about USD 0.40 an hour or more. The guide forbids it.
+- **Production design:** Azure Firewall with an FQDN allowlist, and a route table that sends all outbound traffic to the firewall.
+- **Risk accepted:** While the NAT gateway is on, the VM has open HTTPS access to the internet. Turn on the NAT gateway only to install packages, then turn it off.
+- **Check:** `az network nsg rule list -g rg-notes-workload --nsg-name nsg-snet-app -o table`
+
+## DEC-016 — snet-pe has its own NSG, and the NAT gateway is off by default
+
+- **Date:** 2026-12-02
+- **Scope:** `snet-pe` and `snet-app` in `vnet-workload`
+- **Decision:**
+  - `nsg-snet-pe` allows inbound HTTPS from `snet-app` only. `private_endpoint_network_policies` is `Enabled`, so the NSG applies to the private endpoints.
+  - `enable_nat_gateway` is `false` by default. Step 10 turns it on to install packages, then turns it off.
+- **Need:**
+  - The guide puts an NSG on `snet-app` only. Checkov requires an NSG on each subnet. The NSG also stops other subnets from reaching the endpoints.
+  - The NAT gateway costs money each hour and opens HTTPS to the internet (DEC-015).
+- **Rejected options:**
+  - Leave `snet-pe` with no NSG: any address in the virtual network could reach the endpoints.
+  - Keep the NAT gateway on all the time: it adds cost and risk with no need after the install.
+- **Risk accepted:** Without the NAT gateway, the VM cannot install updates. Destroy the workload stack after each session, so each VM lives only a few hours.
+- **Check:** `az network vnet subnet show -g rg-notes-workload --vnet-name vnet-workload -n snet-app --query defaultOutboundAccess` returns `false`.

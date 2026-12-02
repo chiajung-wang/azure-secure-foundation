@@ -24,3 +24,9 @@ variable "tags" {
     workload = "notes-api"
   }
 }
+
+variable "enable_nat_gateway" {
+  description = "If true, add a NAT gateway for package installs. It costs about USD 0.045 an hour. Turn it off after the install."
+  type        = bool
+  default     = false
+}

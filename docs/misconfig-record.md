@@ -72,3 +72,26 @@ Notes:
 
 - The key went to the VM in a Run Command script. Azure keeps the script in the Run Command record. The rotation made that copy useless.
 - The MC-03 rule also alerted on the MC-02 identity `listKeys` call at 02:38:10. The alert came at 02:57:29, 19 min after the call.
+
+## MC-04 — Public IP and open SSH
+
+| Field | Value |
+|---|---|
+| ATT&CK | T1133 External Remote Services |
+| Planted | commit `00930ca`, tag `mc-04-planted`. Applied 2026-12-03 04:04:16. |
+| Why it is dangerous | Port 22 of `vm-notes` was open to the whole internet. A login attempt as `root` came after 8 min. A weak or leaked credential would give a shell on the VM and its identity. |
+| L1 Checkov | 2 failed checks before deploy: `CKV_AZURE_10` (SSH from the internet), `CKV_AZURE_119` (public IP on the NIC). The hook blocked the commit. |
+| L2 Azure Policy | `nic-no-public-ip` non-compliant at 04:21:10, 17 min after, with a manual scan. No baseline policy covers the NSG rule. |
+| L3 Prowler | `network_ssh_internet_access_restricted` failed at once. No Prowler check failed for the public IP itself. |
+| L3 Defender for Cloud | Not recorded. The plant was open for 30 min only. |
+| L4 Sentinel | Incident MC-04 at 04:17:33 and incident MC-04b at 04:17:43, 13 min after. |
+| Change in CLI | NSG rule only, at 04:35:03, with no public IP. L1 missed it. `terraform plan` showed the drift. Prowler caught it at 04:35:45. Sentinel MC-04 alert at 04:47:30, 12 min after. |
+| Fix | Port 22 closed at 04:33:51, after 30 min. The first apply failed (see notes). Tag `mc-04-fixed`. |
+| Guardrail | `nic-no-public-ip` set to `Deny`. The CLI replant at 04:38:14 failed with `RequestDisallowedByPolicy`. Sentinel MC-04b also alerted on the denied attempt. |
+| Evidence | `docs/results/mc-04/` |
+| Lesson | Bots found the open port in 8 min. Key-only SSH stopped them. The NSG rule has no Policy guardrail in this baseline, so Checkov and Sentinel are the only controls for it. |
+
+Notes:
+
+- The first fix apply failed. Terraform tried to delete the public IP while the NIC still used it. A `-target` apply of the NIC and the NSG ran first. Then a normal apply deleted the public IP. Plan this order for any fix that removes a resource that another resource uses.
+- The SSH log shows 2 attempts from other sources in 30 min: `root` at 04:12:37 and `sshd` at 04:22:59. Both ended before authentication.

@@ -67,5 +67,6 @@ variable "policy_effect_overrides" {
   default = {
     st-no-public     = "Deny" # MC-01
     st-no-shared-key = "Deny" # MC-03
+    nic-no-public-ip = "Deny" # MC-04
   }
 }

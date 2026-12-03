@@ -1,0 +1,23 @@
+terraform scan results:
+
+Passed checks: 104, Failed checks: 4, Skipped checks: 15
+
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	FAILED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	FAILED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-190
+Check: CKV_AZURE_34: "Ensure that 'Public access level' is set to Private for blob containers"
+	FAILED for resource: azurerm_storage_container.public_canary
+	File: /stacks/20-workload/misconfig.tf:3-7
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/set-public-access-level-to-private-for-blob-containers
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	FAILED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-47
+

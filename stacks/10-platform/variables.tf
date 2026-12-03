@@ -63,5 +63,8 @@ variable "policy_effect" {
 variable "policy_effect_overrides" {
   description = "Effect for each policy key that must differ from policy_effect."
   type        = map(string)
-  default     = {}
+  # Step 12: each policy moves to Deny after its misconfiguration is fixed.
+  default = {
+    st-no-public = "Deny" # MC-01
+  }
 }

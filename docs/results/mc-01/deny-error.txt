@@ -1,0 +1,4 @@
+(RequestDisallowedByPolicy) Resource 'stnotes0vbg51' was disallowed by policy.
+Policy assignment: "Storage account public access should be disallowed" (st-no-public, Deny)
+Command: az storage account update -n stnotes0vbg51 -g rg-notes-workload --allow-blob-public-access true
+Time: 2026-12-03 02:33:20 UTC

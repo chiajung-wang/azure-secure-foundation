@@ -1,0 +1,4 @@
+curl https://stnotes0vbg51.blob.core.windows.net/public-canary/canary.txt
+canary
+HTTP 200
+2026-12-03 01:38:12 UTC, no credentials

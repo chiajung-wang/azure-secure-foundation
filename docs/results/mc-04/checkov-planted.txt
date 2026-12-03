@@ -1,0 +1,14 @@
+terraform scan results:
+
+Passed checks: 114, Failed checks: 2, Skipped checks: 15
+
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	FAILED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-109
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-3
+Check: CKV_AZURE_119: "Ensure that Network Interfaces don't use public IPs"
+	FAILED for resource: module.vm.azurerm_network_interface.this
+	File: /modules/linux-vm/main.tf:12-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-network-interfaces-dont-use-public-ips
+

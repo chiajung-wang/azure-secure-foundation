@@ -1,0 +1,31 @@
+MC-04 evidence, 2026-12-03 (UTC). Public IP values are removed.
+
+Plant applied 04:04:16. Port 22 open from the internet (nc). SSH as a test user: Permission denied (publickey).
+
+Prowler network and vm scan, 04:05:08: network_ssh_internet_access_restricted FAIL nsg-snet-app
+  No Prowler check failed for the public IP on the NIC.
+Azure Policy nic-no-public-ip (DoNotEnforce): NonCompliant 04:21:10, after a manual scan
+Sentinel:
+  MC-04  incident 04:17:33 (NSG rule write at 04:04:07)
+  MC-04b incident 04:17:43 (public IP on the NIC at 04:04:11)
+
+SSH log on vm-notes (journalctl), source IPs removed:
+  04:04:17 Connection closed (own nc test)
+  04:04:18 Connection closed by authenticating user nobody [preauth] (own ssh test)
+  04:12:37 Connection closed by authenticating user root [preauth]
+  04:22:59 Connection closed by authenticating user sshd [preauth]
+
+Fix from main: the first apply failed. Terraform tried to delete the public IP
+before it detached it from the NIC. A -target apply of the NIC and the NSG at
+04:33:51 closed port 22. A second apply deleted the public IP.
+
+CLI plant 04:35:03: az network nsg rule create ... allow-ssh-internet-cli, port 22, source Internet
+  Checkov: 0 failed. terraform plan: drift on nsg-snet-app.
+  Prowler 04:35:45: network_ssh_internet_access_restricted FAIL nsg-snet-app
+  Sentinel MC-04 alert 04:47:30. Event ingested 04:44:43.
+  Drift removed with terraform apply at 04:38:56.
+
+Guardrail: nic-no-public-ip set to Deny (enforce) at 04:38:10.
+  az network nic ip-config update --public-ip-address pip-replant, 04:38:14:
+  (RequestDisallowedByPolicy) Resource 'nic-vm-notes' was disallowed by policy.
+  Sentinel MC-04b alerted on the denied attempt at 04:47:27.

@@ -55,19 +55,16 @@ variable "tags" {
 }
 
 variable "policy_effect" {
-  description = "Default effect for the policy baseline. Start with Audit. Step 12 moves to Deny."
+  description = "Default effect for the policy baseline. Step 12 started with Audit. Step 13 sets Deny."
   type        = string
-  default     = "Audit"
+  default     = "Deny"
 }
 
 variable "policy_effect_overrides" {
   description = "Effect for each policy key that must differ from policy_effect."
   type        = map(string)
-  # Step 12: each policy moves to Deny after its misconfiguration is fixed.
   default = {
-    st-no-public     = "Deny" # MC-01
-    st-no-shared-key = "Deny" # MC-03
-    nic-no-public-ip = "Deny" # MC-04
-    kv-purge-protect = "Deny" # MC-05. kv-no-public-net stays Audit (DEC-017).
+    # The main Key Vault needs public network access with a firewall (DEC-017).
+    kv-no-public-net = "Audit"
   }
 }

@@ -1,0 +1,579 @@
+terraform scan results:
+
+Passed checks: 117, Failed checks: 0, Skipped checks: 15
+
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-244
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-storage-policies/bc-azr-storage-2
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-206
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/enable-trusted-microsoft-services-for-storage-account-access
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-3
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-190
+Check: CKV_AZURE_34: "Ensure that 'Public access level' is set to Private for blob containers"
+	PASSED for resource: module.central_logging.azurerm_storage_container.archive
+	File: /modules/central-logging/main.tf:40-49
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/set-public-access-level-to-private-for-blob-containers
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+	PASSED for resource: module.key_vault.azurerm_key_vault.this
+	File: /modules/key-vault/main.tf:2-20
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-the-key-vault-is-recoverable
+Check: CKV_AZURE_111: "Ensure that key vault enables soft delete"
+	PASSED for resource: module.key_vault.azurerm_key_vault.this
+	File: /modules/key-vault/main.tf:2-20
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-enables-soft-delete
+Check: CKV_AZURE_110: "Ensure that key vault enables purge protection"
+	PASSED for resource: module.key_vault.azurerm_key_vault.this
+	File: /modules/key-vault/main.tf:2-20
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-enables-purge-protection
+Check: CKV_AZURE_109: "Ensure that key vault allows firewall rules settings"
+	PASSED for resource: module.key_vault.azurerm_key_vault.this
+	File: /modules/key-vault/main.tf:2-20
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-key-vault-allows-firewall-rules-settings
+Check: CKV_AZURE_40: "Ensure that the expiration date is set on all keys"
+	PASSED for resource: module.key_vault.azurerm_key_vault_key.cmk
+	File: /modules/key-vault/main.tf:44-63
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/set-an-expiration-date-on-all-keys
+Check: CKV_AZURE_41: "Ensure that the expiration date is set on all secrets"
+	PASSED for resource: module.key_vault.azurerm_key_vault_secret.this
+	File: /modules/key-vault/main.tf:65-75
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-secrets-policies/set-an-expiration-date-on-all-secrets
+Check: CKV_AZURE_114: "Ensure that key vault secrets have "content_type" set"
+	PASSED for resource: module.key_vault.azurerm_key_vault_secret.this
+	File: /modules/key-vault/main.tf:65-75
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-secrets-have-content-type-set
+Check: CKV_AZURE_118: "Ensure that Network Interfaces disable IP forwarding"
+	PASSED for resource: module.vm.azurerm_network_interface.this
+	File: /modules/linux-vm/main.tf:2-13
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-network-interfaces-disable-ip-forwarding
+Check: CKV_AZURE_92: "Ensure that Virtual Machines use managed disks"
+	PASSED for resource: module.vm.azurerm_linux_virtual_machine.this
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-virtual-machines-use-managed-disks
+Check: CKV_AZURE_178: "Ensure linux VM enables SSH with keys for secure communication"
+	PASSED for resource: module.vm.azurerm_linux_virtual_machine.this
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-178
+Check: CKV_AZURE_149: "Ensure that Virtual machine does not enable password authentication"
+	PASSED for resource: module.vm.azurerm_linux_virtual_machine.this
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-azure-virtual-machine-does-not-enable-password-authentication
+Check: CKV_AZURE_179: "Ensure VM agent is installed"
+	PASSED for resource: module.vm.azurerm_linux_virtual_machine.this
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-179
+Check: CKV_AZURE_1: "Ensure Azure Instance does not use basic authentication(Use SSH Key Instead)"
+	PASSED for resource: module.vm.azurerm_linux_virtual_machine.this
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-1
+Check: CKV_AZURE_183: "Ensure that VNET uses local DNS addresses"
+	PASSED for resource: module.network.azurerm_virtual_network.this
+	File: /modules/network/main.tf:1-7
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-183
+Check: CKV_AZURE_182: "Ensure that VNET has at least 2 connected DNS Endpoints"
+	PASSED for resource: module.network.azurerm_virtual_network.this
+	File: /modules/network/main.tf:1-7
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-182
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-udp-services-are-restricted-from-the-internet
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-3
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-2
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.app
+	File: /modules/network/main.tf:28-96
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-azure-http-port-80-access-from-the-internet-is-restricted
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-udp-services-are-restricted-from-the-internet
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-3
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azr-networking-2
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: module.network.azurerm_network_security_group.pe
+	File: /modules/network/main.tf:105-134
+	Calling File: /stacks/20-workload/main.tf:18-25
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-azure-http-port-80-access-from-the-internet-is-restricted
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-244
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-storage-policies/bc-azr-storage-2
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-206
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/enable-trusted-microsoft-services-for-storage-account-access
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-3
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-190
+Check: CKV_AZURE_34: "Ensure that 'Public access level' is set to Private for blob containers"
+	PASSED for resource: module.secure_storage.azurerm_storage_container.this
+	File: /modules/secure-storage/main.tf:48-55
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/set-public-access-level-to-private-for-blob-containers
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-244
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-storage-policies/bc-azr-storage-2
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-206
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/enable-trusted-microsoft-services-for-storage-account-access
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/azr-general-3
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-190
+Check: CKV_AZURE_34: "Ensure that 'Public access level' is set to Private for blob containers"
+	PASSED for resource: azurerm_storage_container.tfstate
+	File: /stacks/00-bootstrap/main.tf:49-58
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/set-public-access-level-to-private-for-blob-containers
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-41
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-41
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-41
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-38
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-38
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-38
+Check: CKV2_AZURE_32: "Ensure private endpoint is configured to key vault"
+	PASSED for resource: module.key_vault.azurerm_key_vault.this
+	File: /modules/key-vault/main.tf:2-20
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-32
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-33
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-storage-for-critical-data-are-encrypted-with-customer-managed-key
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-40
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-40
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-40
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	PASSED for resource: module.central_logging.azurerm_storage_account.archive
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-47
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	PASSED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-47
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	PASSED for resource: azurerm_storage_account.tfstate
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-iam-policies/bc-azure-2-47
+Check: CKV_AZURE_119: "Ensure that Network Interfaces don't use public IPs"
+	PASSED for resource: module.vm.azurerm_network_interface.this
+	File: /modules/linux-vm/main.tf:2-13
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-network-interfaces-dont-use-public-ips
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: module.network.azurerm_subnet.app
+	File: /modules/network/main.tf:9-15
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-31
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: module.network.azurerm_subnet.pe
+	File: /modules/network/main.tf:17-24
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-31
+Check: CKV2_AZURE_39: "Ensure Azure VM is not configured with public IP and serial console access"
+	PASSED for resource: module.vm.azurerm_network_interface.this
+	File: /modules/linux-vm/main.tf:2-13
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/bc-azure-2-39
+Check: CKV2_AZURE_8: "Ensure the storage container storing the activity logs is not publicly accessible"
+	PASSED for resource: module.central_logging.azurerm_storage_container.archive
+	File: /modules/central-logging/main.tf:40-49
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-the-storage-container-storing-the-activity-logs-is-not-publicly-accessible
+Check: CKV2_AZURE_8: "Ensure the storage container storing the activity logs is not publicly accessible"
+	PASSED for resource: module.secure_storage.azurerm_storage_container.this
+	File: /modules/secure-storage/main.tf:48-55
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-the-storage-container-storing-the-activity-logs-is-not-publicly-accessible
+Check: CKV2_AZURE_8: "Ensure the storage container storing the activity logs is not publicly accessible"
+	PASSED for resource: azurerm_storage_container.tfstate
+	File: /stacks/00-bootstrap/main.tf:49-58
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-the-storage-container-storing-the-activity-logs-is-not-publicly-accessible
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: module.key_vault.azurerm_role_assignment.admin["Key Vault Crypto Officer"]
+	File: /modules/key-vault/main.tf:24-31
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.me_state
+	File: /stacks/00-bootstrap/main.tf:60-64
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["platform-archive-reader"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.cmk
+	File: /stacks/20-workload/security.tf:36-41
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.api_blob
+	File: /stacks/20-workload/security.tf:67-72
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.api_secret
+	File: /stacks/20-workload/security.tf:75-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: module.key_vault.azurerm_role_assignment.admin["Key Vault Secrets Officer"]
+	File: /modules/key-vault/main.tf:24-31
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["platform-owner"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["security-reader"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["security-reader-reader"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["soc-responder"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV2_ASF_1: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+	PASSED for resource: azurerm_role_assignment.group["workload-contributor"]
+	File: /stacks/10-platform/iam.tf:72-80
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	SKIPPED for resource: module.central_logging.azurerm_storage_account.archive
+	Suppress comment: The account has no queues.
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/enable-requests-on-storage-logging-for-queue-service
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	SKIPPED for resource: module.central_logging.azurerm_storage_account.archive
+	Suppress comment: Public network access stays on. Terraform runs from a laptop with no VPN. Entra ID auth only. See DEC-002.
+	File: /modules/central-logging/main.tf:7-37
+	Calling File: /stacks/10-platform/logging.tf:14-29
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+Check: CKV_AZURE_189: "Ensure that Azure Key Vault disables public network access"
+	SKIPPED for resource: module.key_vault.azurerm_key_vault.this
+	Suppress comment: Public network access stays on with default deny. Terraform on the laptop needs the data plane. See DEC-017.
+	File: /modules/key-vault/main.tf:2-20
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-189
+Check: CKV_AZURE_112: "Ensure that key vault key is backed by HSM"
+	SKIPPED for resource: module.key_vault.azurerm_key_vault_key.cmk
+	Suppress comment: Software key. An HSM key needs the Premium tier. See DEC-017.
+	File: /modules/key-vault/main.tf:44-63
+	Calling File: /stacks/20-workload/security.tf:9-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-key-is-backed-by-hsm
+Check: CKV_AZURE_50: "Ensure Virtual Machine Extensions are not Installed"
+	SKIPPED for resource: module.vm.azurerm_linux_virtual_machine.this
+	Suppress comment: Run Command uses the VM extension handler. The tests in Step 10 and 12 need it. See DEC-018.
+	File: /modules/linux-vm/main.tf:15-57
+	Calling File: /stacks/20-workload/app.tf:3-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azr-general-14
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	SKIPPED for resource: module.secure_storage.azurerm_storage_account.this
+	Suppress comment: The account has no queues.
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/enable-requests-on-storage-logging-for-queue-service
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	SKIPPED for resource: azurerm_storage_account.tfstate
+	Suppress comment: The account has no queues.
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/enable-requests-on-storage-logging-for-queue-service
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	SKIPPED for resource: azurerm_storage_account.tfstate
+	Suppress comment: Public network access stays on. Terraform runs from a laptop with no VPN. Entra ID auth only. See DEC-002.
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	SKIPPED for resource: module.central_logging.azurerm_storage_account.archive
+	Suppress comment: No private endpoint. It needs a VPN or Bastion, and the guide forbids paid network services. See DEC-002.
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-33
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	SKIPPED for resource: azurerm_storage_account.tfstate
+	Suppress comment: No private endpoint. It needs a VPN or Bastion, and the guide forbids paid network services. See DEC-002.
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-33
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	SKIPPED for resource: module.central_logging.azurerm_storage_account.archive
+	Suppress comment: Microsoft-managed keys. The archive must not depend on the workload Key Vault. See DEC-002.
+	File: /modules/central-logging/main.tf:7-37
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-storage-for-critical-data-are-encrypted-with-customer-managed-key
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	SKIPPED for resource: azurerm_storage_account.tfstate
+	Suppress comment: Microsoft-managed keys. A CMK needs a Key Vault before the state exists. See DEC-002.
+	File: /stacks/00-bootstrap/main.tf:15-47
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-storage-for-critical-data-are-encrypted-with-customer-managed-key
+Check: CKV2_AZURE_21: "Ensure Storage logging is enabled for Blob service for read requests"
+	SKIPPED for resource: module.central_logging.azurerm_storage_container.archive
+	Suppress comment: The blob-to-central diagnostic setting sends blob read logs. Checkov does not detect it.
+	File: /modules/central-logging/main.tf:40-49
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-storage-logging-is-enabled-for-blob-service-for-read-requests
+Check: CKV2_AZURE_21: "Ensure Storage logging is enabled for Blob service for read requests"
+	SKIPPED for resource: module.secure_storage.azurerm_storage_container.this
+	Suppress comment: The blob-to-central diagnostic setting sends blob read logs. Checkov does not detect it.
+	File: /modules/secure-storage/main.tf:48-55
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-storage-logging-is-enabled-for-blob-service-for-read-requests
+Check: CKV2_AZURE_21: "Ensure Storage logging is enabled for Blob service for read requests"
+	SKIPPED for resource: azurerm_storage_container.tfstate
+	Suppress comment: Step 5 adds blob read logs to the central workspace. See DEC-002.
+	File: /stacks/00-bootstrap/main.tf:49-58
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-logging-policies/ensure-storage-logging-is-enabled-for-blob-service-for-read-requests

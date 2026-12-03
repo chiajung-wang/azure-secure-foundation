@@ -118,3 +118,25 @@ Notes:
 
 - MC-05b reads `Properties_d.requestbody`. For `MICROSOFT.KEYVAULT/VAULTS/WRITE`, Azure does not write this field. The rule can never fire. A rule could alert on each new vault, or Policy can be the control for vault settings.
 - `kv-weak` used access policies, not RBAC, so the test key could be made at once.
+
+## MC-06 — Activity log export deleted
+
+| Field | Value |
+|---|---|
+| ATT&CK | T1562.008 Impair Defenses: Disable or Modify Cloud Logs |
+| Planted | CLI delete of `activity-to-central` on `sub-management` at 2026-12-03 05:31:38, by a member of `grp-platform-admins`. No plant commit. The change is outside Terraform. |
+| Why it is dangerous | After the delete, the subscription sends no activity log to Sentinel or to the archive. An attacker can act with no record in the central logs. |
+| L1 Checkov | Not applicable. The code did not change. `terraform plan` showed the drift. |
+| L2 Azure Policy | No baseline policy checks the subscription diagnostic setting. |
+| L3 Prowler | `monitor_diagnostic_settings_exists` failed at once. |
+| L3 Defender for Cloud | Not recorded. The gap was 19 min only. |
+| L4 Sentinel | The delete event was the last event that the export sent. It reached the workspace at 05:39:13. Incident MC-06 at 05:47:34, 16 min after. The heartbeat MC-06b did not fire, because it waits for 6 h of silence. |
+| Change in CLI | The plant itself was a CLI change. |
+| Fix | `terraform apply` on the platform stack made the setting again at 05:50:17. The log gap was 19 min. Tag `mc-06-fixed`. |
+| Guardrail | A test user in `grp-workload-devs` only tried the same delete at 05:57:05. It failed with `AuthorizationFailed`. This proves the IAM decision from Step 7.3. The test user was deleted. |
+| Evidence | `docs/results/mc-06/evidence.txt` |
+| Lesson | Azure sends the delete event before the export stops, so Sentinel sees the attack. Events after the delete are lost until the fix. Only `terraform plan` and Prowler find the missing setting itself. A scheduled `terraform plan` in CI would find this drift. |
+
+Notes:
+
+- The tag `mc-06-planted` marks the `main` commit at the time of the plant, because the plant was not a code change.

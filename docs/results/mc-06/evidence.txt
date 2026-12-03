@@ -1,0 +1,27 @@
+MC-06 evidence, 2026-12-03 (UTC). IDs and the tenant domain are removed.
+
+Plant (CLI, as a member of grp-platform-admins), 05:31:38:
+  az monitor diagnostic-settings subscription delete -n activity-to-central (sub-management)
+  Remaining settings on sub-management: none
+
+terraform plan (10-platform): azurerm_monitor_diagnostic_setting.activity["sub-management"] will be created
+Prowler monitor scan, 05:32:16:
+  monitor_diagnostic_settings_exists FAIL  No diagnostic settings found in subscription sub-management
+Checkov: no code change, so nothing to scan.
+Azure Policy: no baseline policy checks the subscription diagnostic setting.
+
+Sentinel:
+  DIAGNOSTICSETTINGS/DELETE Start 05:31:39 and Success 05:31:41, ingested 05:39:13
+  The last AzureActivity row from sub-management before the restore: 05:31:54
+  MC-06 incident 05:47:34
+  MC-06b heartbeat: no alert. It looks back 24 h and alerts after 6 h of silence.
+
+Fix: terraform apply (10-platform) made the setting again at 05:50:17. Gap: 19 min.
+
+Guardrail test: test user test-mc06, member of grp-workload-devs only.
+  az group show -n rg-notes-workload: allowed
+  az monitor diagnostic-settings subscription delete -n activity-to-central, 05:57:05:
+  ERROR: (AuthorizationFailed) The client 'test-mc06@<tenant-domain>' with object id '<id>'
+  does not have authorization to perform action 'microsoft.insights/diagnosticSettings/delete'
+  over scope '/subscriptions/<id>/providers/microsoft.insights/diagnosticSettings/activity-to-central'
+  The test user was deleted after the test.

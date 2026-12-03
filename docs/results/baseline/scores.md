@@ -13,14 +13,43 @@
 | 2 | Azure Policy (7 baseline assignments on `mg-asf`) | 1 non-compliant resource: the Key Vault in `kv-no-public-net` (expected, DEC-017) |
 | 3 | Prowler | 82 passed, 108 failed (59 high, 44 medium, 5 low), 1 manual |
 | 4 | Sentinel | Not active at baseline. Sentinel was not on for the workspace (DEC-019). Terraform turned it on and deployed the rules after the baseline. |
-| 3 | Defender for Cloud secure score | Pending. Defender had no score for either subscription on 2026-12-02. Record it after 24 hours. |
+| 3 | Defender for Cloud secure score | `sub-management`: 8.2 of 23 (36%). `sub-logging`: no score. Recorded on 2026-12-03. |
 
 ## Defender for Cloud secure score
 
 | Subscription | Score | Date |
 |---|---|---|
-| `sub-logging` | Pending | |
-| `sub-management` | Pending | |
+| `sub-logging` | No score. Defender made 0 assessments. | 2026-12-03 |
+| `sub-management` | 8.2 of 23 (36%) | 2026-12-03 |
+
+Defender uses the free tier (Foundational CSPM). The `sub-logging` subscription has no score. Defender made no assessments there after more than 24 hours.
+
+Controls in `sub-management`:
+
+| Control | Score | Unhealthy resources |
+|---|---|---|
+| Encrypt data in transit | 4 of 4 | 0 |
+| Enable auditing and logging | 1 of 1 | 0 |
+| Manage access and permissions | 3.2 of 4 | 1 |
+| Restrict unauthorized network access | 0 of 4 | 2 |
+| Enable encryption at rest | 0 of 4 | 1 |
+| Apply system updates | 0 of 6 | 1 |
+
+Unhealthy recommendations:
+
+| Recommendation | Resource | Note |
+|---|---|---|
+| Storage accounts should restrict network access using virtual network rules | `sttfstate4dk8lc`, `stnotes0vbg51` | `stnotes0vbg51` has no public network access. Check if this is a false finding. |
+| Storage account should use a private link connection | `sttfstate4dk8lc` | State account. Terraform reads it from the machine over the internet (DEC-002). |
+| Linux virtual machines should enable Azure Disk Encryption or EncryptionAtHost | `vm-notes` | The VM has encryption at host (DEC-018). The check needs the Guest Configuration extension. Possible false finding. |
+| Machines should be configured to periodically check for missing system updates | `vm-notes` | Free fix: set `patch_assessment_mode = "AutomaticByPlatform"`. |
+| Guest Configuration extension should be installed on machines | `vm-notes` | Free extension. |
+| Guest Attestation extension should be installed on supported Linux virtual machines | `vm-notes` | Free extension for Trusted Launch. |
+| Azure Backup should be enabled for virtual machines | `vm-notes` | Paid. Not in scope. |
+| Virtual networks should be protected by Azure Firewall | `vnet-workload` | Paid. Not in scope. |
+| Subscriptions should have a contact email address for security issues | subscription | Free fix. |
+| Email notification for high severity alerts should be enabled (2 items) | subscription | Free fix. |
+| Microsoft Defender plans should be enabled (5 items: CSPM, Servers, Storage, Key Vault, Resource Manager) | subscription | Paid. Not in scope. |
 
 ## Checkov skips
 
@@ -70,7 +99,7 @@ These checks need a paid plan or a paid service. Section 2 of the guide forbids 
 - `defender_auto_provisioning_log_analytics_agent_vms_on`: Microsoft retired the Log Analytics agent.
 - `vm_ensure_using_approved_images`, `vm_desired_sku_size`: these need a policy list of approved images and sizes. The lab has one VM.
 
-### D. Free or cheap fixes (proposed)
+### D. Free or cheap fixes (applied on 2026-12-03, see `docs/results/after-group-d/scores.md`)
 
 | Check | Count | Fix |
 |---|---|---|

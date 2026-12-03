@@ -284,3 +284,25 @@
   - Turn Sentinel on again with the API: the gap could come back without a record.
 - **Risk accepted:** MC-03 makes Low alerts during normal Terraform runs. Sentinel bills the ingested data except `AzureActivity`. The 0.5 GB daily cap limits the cost.
 - **Check:** `az rest --method get --url "<workspace-id>/providers/Microsoft.SecurityInsights/alertRules?api-version=2024-03-01" --query "value[].name"`
+
+## DEC-020 — Free fixes after the baseline (group D)
+
+- **Date:** 2026-12-03
+- **Scope:** all 3 stacks and the Entra ID tenant
+- **Decisions:**
+  - The 3 storage accounts use Entra ID authorization by default (`default_to_oauth_authentication = true`).
+  - The app account `stnotes*` keeps blob versions. The archive account does not. Its immutability policy protects the logs (DEC-003).
+  - The platform stack adds 10 activity log alerts and 1 Service Health alert in each subscription. The alerts in `sub-management` go in the new resource group `rg-monitoring`. The alerts in `sub-logging` go in `rg-logging`.
+  - The alerts have no action group. Sentinel reads the same events from `AzureActivity`.
+  - `scripts/entra_tenant_settings.sh` sets the tenant authorization policy. Users cannot create apps, security groups, or tenants. Users cannot give consent to apps. Only admins and the Guest Inviter role can invite guests. Guests get the restricted guest role.
+- **Need:**
+  - An activity log alert must be in the subscription that it watches.
+  - The `azuread` provider has no resource for the authorization policy.
+- **Rejected options:**
+  - Add Network Watcher in all regions: the `allowed-locations` policy blocks resources outside `eastasia`. `NetworkWatcher_eastasia` already exists in both subscriptions. Azure made it, and Terraform does not manage it.
+  - Add an action group with an email address: the address is private data, and the lab has no on-call person.
+- **Risk accepted:**
+  - Prowler still fails `network_watcher_enabled`, because it checks all regions.
+  - Prowler fails `monitor_alert_service_health_exists`. Azure stores the incident type in a nested `anyOf` condition, and Prowler reads only the top level. The alert works.
+  - Tenant settings are outside Terraform. Drift shows only when you run the script.
+- **Check:** `scripts/entra_tenant_settings.sh` and `az monitor activity-log alert list -g rg-monitoring --query "[].name"`

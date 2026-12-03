@@ -26,6 +26,7 @@ resource "azurerm_storage_account" "tfstate" {
   https_traffic_only_enabled      = true
   allow_nested_items_to_be_public = false
   shared_access_key_enabled       = false # Entra ID auth only
+  default_to_oauth_authentication = true
   tags                            = var.tags
 
   blob_properties {

@@ -10,6 +10,7 @@ resource "azurerm_storage_account" "this" {
   https_traffic_only_enabled        = true
   allow_nested_items_to_be_public   = false
   shared_access_key_enabled         = false
+  default_to_oauth_authentication   = true
   public_network_access_enabled     = false
   infrastructure_encryption_enabled = true
   tags                              = var.tags
@@ -25,6 +26,8 @@ resource "azurerm_storage_account" "this" {
   }
 
   blob_properties {
+    versioning_enabled = true
+
     delete_retention_policy {
       days = 7
     }

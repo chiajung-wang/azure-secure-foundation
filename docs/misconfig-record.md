@@ -95,3 +95,26 @@ Notes:
 
 - The first fix apply failed. Terraform tried to delete the public IP while the NIC still used it. A `-target` apply of the NIC and the NSG ran first. Then a normal apply deleted the public IP. Plan this order for any fix that removes a resource that another resource uses.
 - The SSH log shows 2 attempts from other sources in 30 min: `root` at 04:12:37 and `sshd` at 04:22:59. Both ended before authentication.
+
+## MC-05 — Public Key Vault and storage, no purge protection
+
+| Field | Value |
+|---|---|
+| ATT&CK | T1485 Data Destruction, T1530 Data from Cloud Storage |
+| Planted | commit `b92048c`, tag `mc-05-planted`. Applied 2026-12-03 05:05:34. |
+| Why it is dangerous | A vault with no purge protection can be deleted and purged in 40 s. The key `doomed-key` is gone for good. If a CMK had been in this vault, the data that it encrypts would be lost too. |
+| L1 Checkov | 8 failed checks before deploy, for example `CKV_AZURE_110` (purge protection), `CKV_AZURE_189` (public network), `CKV_AZURE_59` (storage public access). |
+| L2 Azure Policy | `kv-purge-protect` and `kv-no-public-net` non-compliant at 05:07:00, 1.5 min after, with a manual scan. No baseline policy covers storage public network access. |
+| L3 Prowler | 7 new failures at once, for example `keyvault_recoverable` and `storage_account_public_network_access_disabled`. |
+| L3 Defender for Cloud | Not recorded. The plant was open for 14 min only. |
+| L4 Sentinel | MC-05 incident at 05:27:32, 9 min after the purge. MC-05b missed the weak vault (see notes). |
+| Change in CLI | Not done. The guide asks for it on MC-01, MC-04, and MC-06 only. The delete and purge used the CLI. |
+| Fix | Storage public network off at 05:19:56. `kv-weak` was already purged. Tag `mc-05-fixed`. |
+| Guardrail | `kv-purge-protect` set to `Deny`. A CLI create without purge protection at 05:22:25 failed with `RequestDisallowedByPolicy`. `kv-no-public-net` stays in Audit, because the main vault needs public network access with a firewall (DEC-017). |
+| Evidence | `docs/results/mc-05/` |
+| Lesson | Sentinel sees the purge only after the data is gone. Prevention must come first: purge protection and the `Deny` policy. The activity log does not hold the Key Vault request body, so a rule cannot read vault settings from it. |
+
+Notes:
+
+- MC-05b reads `Properties_d.requestbody`. For `MICROSOFT.KEYVAULT/VAULTS/WRITE`, Azure does not write this field. The rule can never fire. A rule could alert on each new vault, or Policy can be the control for vault settings.
+- `kv-weak` used access policies, not RBAC, so the test key could be made at once.

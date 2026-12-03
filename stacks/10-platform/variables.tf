@@ -68,5 +68,6 @@ variable "policy_effect_overrides" {
     st-no-public     = "Deny" # MC-01
     st-no-shared-key = "Deny" # MC-03
     nic-no-public-ip = "Deny" # MC-04
+    kv-purge-protect = "Deny" # MC-05. kv-no-public-net stays Audit (DEC-017).
   }
 }

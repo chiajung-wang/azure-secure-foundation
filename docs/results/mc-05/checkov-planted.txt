@@ -1,0 +1,38 @@
+terraform scan results:
+
+Passed checks: 117, Failed checks: 8, Skipped checks: 15
+
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	FAILED for resource: module.secure_storage.azurerm_storage_account.this
+	File: /modules/secure-storage/main.tf:2-43
+	Calling File: /stacks/20-workload/security.tf:49-64
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+	FAILED for resource: azurerm_key_vault.weak
+	File: /stacks/20-workload/misconfig.tf:5-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-the-key-vault-is-recoverable
+Check: CKV_AZURE_189: "Ensure that Azure Key Vault disables public network access"
+	FAILED for resource: azurerm_key_vault.weak
+	File: /stacks/20-workload/misconfig.tf:5-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/azr-networking-189
+Check: CKV_AZURE_110: "Ensure that key vault enables purge protection"
+	FAILED for resource: azurerm_key_vault.weak
+	File: /stacks/20-workload/misconfig.tf:5-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-enables-purge-protection
+Check: CKV_AZURE_109: "Ensure that key vault allows firewall rules settings"
+	FAILED for resource: azurerm_key_vault.weak
+	File: /stacks/20-workload/misconfig.tf:5-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-key-vault-allows-firewall-rules-settings
+Check: CKV_AZURE_40: "Ensure that the expiration date is set on all keys"
+	FAILED for resource: azurerm_key_vault_key.doomed
+	File: /stacks/20-workload/misconfig.tf:25-31
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/set-an-expiration-date-on-all-keys
+Check: CKV_AZURE_112: "Ensure that key vault key is backed by HSM"
+	FAILED for resource: azurerm_key_vault_key.doomed
+	File: /stacks/20-workload/misconfig.tf:25-31
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-key-vault-key-is-backed-by-hsm
+Check: CKV2_AZURE_32: "Ensure private endpoint is configured to key vault"
+	FAILED for resource: azurerm_key_vault.weak
+	File: /stacks/20-workload/misconfig.tf:5-22
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/bc-azure-2-32
+

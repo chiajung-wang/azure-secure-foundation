@@ -1,0 +1,31 @@
+MC-05 evidence, 2026-12-03 (UTC).
+
+Plant applied 05:05:34: kv-weak-0vbg51 (purge protection off, public network on,
+no firewall, access policies) with key doomed-key. stnotes public network access on.
+
+Checkov: 8 failed checks before deploy (see checkov-planted.txt).
+Prowler keyvault and storage scan, 05:05:57, new failures:
+  keyvault_recoverable, keyvault_rbac_enabled, keyvault_private_endpoints,
+  keyvault_logging_enabled, keyvault_key_rotation_enabled,
+  keyvault_key_expiration_set_in_non_rbac, storage_account_public_network_access_disabled
+Azure Policy (manual scan started 05:05): NonCompliant 05:07:00
+  kv-purge-protect  kv-weak-0vbg51
+  kv-no-public-net  kv-weak-0vbg51
+  kv-no-public-net  kv-notes-0vbg51 (expected, DEC-017)
+  No baseline policy covers storage public network access.
+
+Impact:
+  az keyvault delete  05:18:13
+  az keyvault purge   05:18:18, done 05:18:52
+  az keyvault list-deleted: kv-weak-0vbg51 not listed
+  az keyvault recover: ERROR: No deleted Vault or HSM was found with name kv-weak-0vbg51
+
+Sentinel:
+  MC-05  incident 05:27:32 (purge at 05:18:54, ingested 05:23:39)
+  MC-05b no alert. The MICROSOFT.KEYVAULT/VAULTS/WRITE events have no requestbody
+         in Properties_d, so the rule cannot read the vault settings.
+
+Fix from main at 05:19:56 (storage public network off). kv-weak was already purged.
+Guardrail: kv-purge-protect set to Deny at 05:22:24.
+  az keyvault create -n kv-replant-0vbg51 --enable-purge-protection false, 05:22:25:
+  (RequestDisallowedByPolicy) Resource 'kv-replant-0vbg51' was disallowed by policy.

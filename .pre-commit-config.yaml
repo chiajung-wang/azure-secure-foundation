@@ -23,6 +23,7 @@ repos:
         args:
           - --args=--quiet
           - --args=--compact
+          - --args=--external-checks-dir=__GIT_WORKING_DIR__/.checkov/policies
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0

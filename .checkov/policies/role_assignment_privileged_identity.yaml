@@ -1,0 +1,27 @@
+# MC-02 guardrail: a managed identity or service principal must not get a
+# privileged role. Groups and users can get these roles (docs/iam-model.md).
+# Set principal_type on each privileged assignment so that this check can see it.
+metadata:
+  id: "CKV2_ASF_1"
+  name: "Ensure that a privileged role is not assigned to a managed identity or service principal"
+  category: "IAM"
+definition:
+  or:
+    - cond_type: "attribute"
+      resource_types:
+        - "azurerm_role_assignment"
+      attribute: "role_definition_name"
+      operator: "not_within"
+      value:
+        - "Owner"
+        - "Contributor"
+        - "User Access Administrator"
+        - "Role Based Access Control Administrator"
+    - cond_type: "attribute"
+      resource_types:
+        - "azurerm_role_assignment"
+      attribute: "principal_type"
+      operator: "within"
+      value:
+        - "Group"
+        - "User"

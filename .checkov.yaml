@@ -1,0 +1,3 @@
+# Checkov reads this file when it runs from the repository root.
+external-checks-dir:
+  - .checkov/policies

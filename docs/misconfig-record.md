@@ -24,3 +24,27 @@ Notes:
 
 - The admin account has no data role on `stnotes*`. The canary upload needed a temporary `Storage Blob Data Contributor` role on the `public-canary` container. The role was removed after the test.
 - The MC-03 rule made Low incidents during these Terraform and Prowler runs, as DEC-019 expects.
+
+## MC-02 — Owner role for the app identity
+
+| Field | Value |
+|---|---|
+| ATT&CK | T1098.003 Account Manipulation: Additional Cloud Roles |
+| Planted | commit `8556982`, tag `mc-02-planted`. Applied 2026-12-03 02:36:43. |
+| Why it is dangerous | `id-notes-api` became Owner of `sub-management`. Anyone who controls the app controls the subscription. From the VM, the identity listed the storage account keys at 02:38. Before the plant, the same call returned 403. |
+| L1 Checkov | Missed. No built-in check looks at the role name. The pre-commit hook allowed the commit. |
+| L2 Azure Policy | No built-in policy. Not tested. |
+| L3 Prowler | Partly. No check finds a managed identity with Owner. `iam_subscription_owners_between_2_and_3` failed, because the owner count rose from 3 to 4. |
+| L3 Defender for Cloud | Not recorded. The plant was open for 6 min only. |
+| L4 Sentinel | The event reached `AzureActivity` at 02:45:00, about 9 min after the apply. Incident MC-02 at 02:47:41, 11 min after the apply. |
+| Change in CLI | Not done. The guide asks for it on MC-01, MC-04, and MC-06 only. |
+| Fix | The role was removed from `main` at 02:43:02. It was in place for 6 min. Tag `mc-02-fixed`. |
+| Guardrail | Custom Checkov check `CKV2_ASF_1` in `.checkov/policies/`. It fails a privileged role (Owner, Contributor, User Access Administrator, Role Based Access Control Administrator) when `principal_type` is not `Group` or `User`. The pre-commit hook now blocks the MC-02 plant. |
+| Evidence | `docs/results/mc-02/` |
+| Lesson | The cloud-side layers do not find this misconfiguration quickly. Only Sentinel gave a direct alert. The code check must be custom. A custom Azure Policy that denies Owner for service principals is a possible next item. |
+
+Notes:
+
+- The VM has no outbound path when the NAT gateway is off. The impact test turned the NAT gateway on from 02:37 to 02:39.
+- The `restricted` blob still returned 403. Owner gives control-plane access, not data-plane access. But Owner can give itself a data role.
+- The custom check needs Checkov on Python 3.11 or earlier. On Python 3.15, Checkov fails when it loads a YAML custom check.

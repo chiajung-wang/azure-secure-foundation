@@ -1,0 +1,4 @@
+Run Command on vm-notes, 2026-12-03 02:38:03 UTC, identity id-notes-api, Owner on sub-management planted.
+List the storage account keys: expected 403, actual allowed (FAIL)
+Read a blob in the container restricted: 403
+Read the secret notes-api-other: 403

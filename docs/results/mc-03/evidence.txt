@@ -1,0 +1,36 @@
+MC-03 evidence, 2026-12-03 (UTC). The plant commit held a real key, so it was purged.
+This file keeps the results only. No key value is in this file.
+
+Checkov on the plant (shared_access_key_enabled = true):
+  Passed checks: 116, Failed checks: 1, Skipped checks: 15
+  CKV2_AZURE_40: Ensure storage account is not configured with Shared Key authorization
+
+Pre-commit on the plant commit:
+  Checkov ..................... Failed (CKV2_AZURE_40)
+  Detect hardcoded secrets .... Passed  (gitleaks 8.30.1 default rules missed the key)
+
+gitleaks git --log-opts=-1 on the plant commit (default rules): no leaks found
+gitleaks git with the new rule azure-storage-account-key: leaks found: 1, app/notes-api/config.py
+
+Key use from vm-notes through the private endpoint, 03:14:49:
+  notes blobs: 0
+  restricted blobs: 0   (the app identity gets 403 on this container)
+
+StorageBlobLogs, AuthenticationType == "AccountKey":
+  03:14:51 ListBlobs 200 (2 rows), ingested 03:15:32
+
+Prowler storage scan, 03:15:40: storage_account_key_access_disabled FAIL (high)
+
+Azure Policy st-no-shared-key: NonCompliant 03:27:01, after a manual scan started 03:25:37
+
+Sentinel:
+  MC-03  alert 03:27:33 for listKeys at 03:14:29
+  MC-03b incident 03:27:37, alerts at 03:27:28 for the 2 ListBlobs calls
+
+Key rotation: primary and secondary renewed at 03:30:33. The old key is not valid.
+Shared key off: 03:34:39. st-no-shared-key set to Deny.
+Replant: az storage account update --allow-shared-key-access true
+  (RequestDisallowedByPolicy) Resource 'stnotes0vbg51' was disallowed by policy. 03:37:42
+
+Cleanup: git tag -d mc-03-planted, git branch -D lab/misconfig,
+  git reflog expire --expire=now --all, git gc --prune=now. Then gitleaks git: no leaks found.

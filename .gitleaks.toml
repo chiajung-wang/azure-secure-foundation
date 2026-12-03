@@ -8,3 +8,12 @@ description = "Paths that hold no real secrets"
 paths = [
   '''docs/results/.*\.(png|jpg|jpeg)$''',
 ]
+
+# MC-03: the default rules did not find an Azure storage account key in
+# Python code. This rule finds it as a variable or in a connection string.
+[[rules]]
+id = "azure-storage-account-key"
+description = "Azure storage account key"
+regex = '''(?i)(?:account_?key|storage_?key|access_?key)["']?\s*[:=]\s*["']?([A-Za-z0-9+/]{86}==)'''
+secretGroup = 1
+keywords = ["accountkey", "account_key", "storagekey", "storage_key", "accesskey", "access_key"]

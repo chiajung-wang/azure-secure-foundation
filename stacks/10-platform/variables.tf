@@ -65,6 +65,7 @@ variable "policy_effect_overrides" {
   type        = map(string)
   # Step 12: each policy moves to Deny after its misconfiguration is fixed.
   default = {
-    st-no-public = "Deny" # MC-01
+    st-no-public     = "Deny" # MC-01
+    st-no-shared-key = "Deny" # MC-03
   }
 }

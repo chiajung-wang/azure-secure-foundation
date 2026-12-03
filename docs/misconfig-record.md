@@ -48,3 +48,27 @@ Notes:
 - The VM has no outbound path when the NAT gateway is off. The impact test turned the NAT gateway on from 02:37 to 02:39.
 - The `restricted` blob still returned 403. Owner gives control-plane access, not data-plane access. But Owner can give itself a data role.
 - The custom check needs Checkov on Python 3.11 or earlier. On Python 3.15, Checkov fails when it loads a YAML custom check.
+
+## MC-03 — Storage key in code
+
+| Field | Value |
+|---|---|
+| ATT&CK | T1552.001 Unsecured Credentials: Credentials In Files |
+| Planted | Local commit, tag `mc-03-planted`. The commit, the tag, and the branch were purged after the test. Shared key on at 03:14:28. |
+| Why it is dangerous | The key gives full data access and goes around RBAC. From the VM, the key listed the `restricted` container, where the app identity gets 403. |
+| L1 Checkov | `CKV2_AZURE_40` failed before deploy. The hook blocked the commit. |
+| L1 gitleaks | Missed. The default rules of gitleaks 8.30.1 did not find the key in `config.py`, in the hook and in `gitleaks git`. A new rule `azure-storage-account-key` in `.gitleaks.toml` finds it. |
+| L2 Azure Policy | `st-no-shared-key` non-compliant at 03:27:01, 13 min after the change. It needed a manual scan. No result came in the first 11 min without it. |
+| L3 Prowler | `storage_account_key_access_disabled` (high) at once. |
+| L3 Defender for Cloud | Not recorded. The plant was open for 20 min only. |
+| L4 Sentinel | MC-03 alert at 03:27:33 for `listKeys`, 13 min after. MC-03b High incident at 03:27:37 for the key use, 13 min after. `StorageBlobLogs` shows 2 `ListBlobs` calls with `AccountKey`. |
+| Change in CLI | Not done. The guide asks for it on MC-01, MC-04, and MC-06 only. |
+| Fix | Keys rotated at 03:30:33, 16 min after the read. Shared key off at 03:34:39. |
+| Guardrail | `st-no-shared-key` set to `Deny`. The CLI replant at 03:37:42 failed with `RequestDisallowedByPolicy`. The gitleaks hook blocks a staged key. |
+| Evidence | `docs/results/mc-03/evidence.txt` |
+| Lesson | A secret scanner with default rules is not enough. Test it with a real secret of each type that the project uses. MC-03b on the data plane is a better signal than MC-03 on `listKeys`, because tools read keys on each run. |
+
+Notes:
+
+- The key went to the VM in a Run Command script. Azure keeps the script in the Run Command record. The rotation made that copy useless.
+- The MC-03 rule also alerted on the MC-02 identity `listKeys` call at 02:38:10. The alert came at 02:57:29, 19 min after the call.

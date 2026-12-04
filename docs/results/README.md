@@ -19,7 +19,7 @@ The final column is equal to or better than the baseline in every row.
 - **Worst column:** Step 12 planted each misconfiguration alone and fixed it before the next one. The six misconfigurations never existed at the same time. The table below gives the result of each plant. The full records are in `docs/misconfig-record.md`.
 - **Checkov:** the final run has 12 more passed checks than the baseline. They come from the custom check `CKV2_ASF_1` and the new resources from DEC-020.
 - **Prowler:** the 30 fixed findings come from the group D fixes (DEC-020). Step 12 added no new failures.
-- **Defender:** the score did not change. Defender can take up to 24 hours to show the changes of 2026-12-03.
+- **Defender:** the score did not change. A check at 2026-12-04 06:54 UTC, 25 hours after the last change, still showed 8.2 of 23. The free tier scores a small set of controls, and the group D fixes are outside that set.
 - **Policy:** the final scan also lists `kv-weak-0vbg51` from MC-05. The vault was purged, and these are old records. Azure removes them later.
 - **Policy effects:** six assignments are in `Deny`. `kv-no-public-net` stays in `Audit`, because the main Key Vault needs public network access with a firewall (DEC-017).
 
